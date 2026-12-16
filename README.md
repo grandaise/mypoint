@@ -4,8 +4,10 @@
 GitHub Pages로 서비스됩니다.
 
 - 주소: https://grandaise.github.io/mypoint/
-- 원본: `products/npay-point-board/index.html` (피클 미니앱)
-- **업데이트 방법**: `index.html`의 `DEFAULT_FEED`를 새 날짜 데이터로 고친 뒤 **`gh-pages` 브랜치로 push**하면 1분 안에 사이트에 반영됩니다.
+- 원본: `products/npay-point-board-src/template.html` → `python3 products/npay-point-board-src/build.py`가 두 파일을 만듭니다.
+  (`products/npay-point-board/index.html` 피클 미니앱 판 · 이 폴더의 `index.html` GitHub Pages 판, 차이는 `prompt:` 링크 하나뿐입니다. Roboto Base64 폰트도 이 빌드가 넣습니다.)
+- 디자인: Apple HIG 스타일(라이트 `#F2F2F7` / 다크 `#000000` 그룹 배경, 인셋 카드, 0.5px 헤어라인, 라지 타이틀, iOS 세그먼티드 탭, tabular-nums 숫자)
+- **업데이트 방법**: 템플릿의 `DEFAULT_FEED`를 새 날짜 데이터로 고친 뒤 `build.py`를 돌리고, **`gh-pages` 브랜치로 push**하면 1분 안에 사이트에 반영됩니다.
   (GitHub Pages가 이 저장소의 `gh-pages` 브랜치 `/`를 바라보고 있습니다. 피클 앱 토큰에는 Pages 설정 변경 권한이 없어서, 소스 브랜치는 웹 화면에서만 바꿀 수 있습니다.)
 - 이 작업장의 체크아웃은 푸시 설정이 `main`과 `gh-pages` 두 브랜치에 동시에 반영되도록 맞춰져 있습니다(두 브랜치 내용은 항상 같습니다). 그냥 `git push` 하면 됩니다.
 - `localStorage` 체크 표시는 보는 사람의 브라우저에만 저장됩니다.
