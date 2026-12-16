@@ -189,6 +189,7 @@ ul.list > li:first-child { border-top: 0; }
 .sync[data-state="err"] i { background: var(--danger); }
 @keyframes blink { 50% { opacity: .3; } }
 .hint { margin: -4px 6px 4px; font-size: 12px; color: var(--faint); }
+.noteline { margin: 12px 6px 0; font-size: 12.5px; color: var(--faint); word-break: keep-all; }
 
 .pcard { padding: 15px 20px; }
 .pcard .line { justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; }
@@ -237,6 +238,16 @@ ul.list > li:first-child { border-top: 0; }
 .btn-primary { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 980px; background: var(--accent); color: #fff; font-weight: 500; }
 .btn-primary:hover { opacity: .88; }
 
+/* 패널나우·에이아이웍스: 목록 옆에 두는 안내 카드 */
+.infocard { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.infocard h3 { font-size: 16px; font-weight: 600; word-break: keep-all; }
+.infocard p { font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+.infocard .tips { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.infocard .tips li { display: flex; gap: 8px; word-break: keep-all; }
+.infocard .tips b { flex: none; color: var(--text); font-weight: 600; }
+.infocard .btn-primary { align-self: flex-start; }
+@media (max-width: 760px) { .infocard { padding: 16px; border-radius: 18px; } }
+
 .foot { max-width: 1600px; margin: 0 auto; padding: 0 var(--gutter) calc(32px + env(safe-area-inset-bottom)); font-size: 12px; line-height: 1.55; color: var(--faint); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 8px; }
 .foot a:hover { text-decoration: underline; }
@@ -244,9 +255,10 @@ ul.list > li:first-child { border-top: 0; }
 /* ===== 반응형 ===== */
 @media (max-width: 760px) {
   .top { grid-template-columns: 1fr auto; row-gap: 10px; }
-  .views { grid-column: 1 / -1; grid-row: 2; }
-  .views { gap: 0; }
-  .views a { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: 13.5px; }
+  /* 탭 5개: 좁은 화면에서는 한 줄에 눌러 담지 않고 옆으로 밀어 보게 한다 */
+  .views { grid-column: 1 / -1; grid-row: 2; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .views::-webkit-scrollbar { display: none; }
+  .views a { flex: 0 0 auto; padding: 7px 11px; font-size: 13px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .metrics .metric:first-child { grid-column: 1 / -1; }
   .metric { padding: 14px 16px 16px; border-radius: 18px; }
@@ -262,6 +274,7 @@ ul.list > li:first-child { border-top: 0; }
 }
 @media (max-width: 480px) {
   .brand span { font-size: 17px; }
+  .views a { padding: 7px 9px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -278,8 +291,9 @@ ul.list > li:first-child { border-top: 0; }
     <nav class="views" aria-label="서비스">
       <a href="#npay" data-svc="npay" class="active">네이버페이</a>
       <a href="#linksboo" data-svc="linksboo">링크부</a>
-      <a href="#survey" data-svc="survey">설문·부업</a>
       <a href="#panelpower" data-svc="panelpower">패널파워</a>
+      <a href="#panelnow" data-svc="panelnow">패널나우</a>
+      <a href="#aiworks" data-svc="aiworks">에이아이웍스</a>
     </nav>
     <div class="actions-top">
       <span class="updated" id="dateBadge"></span>
@@ -409,36 +423,146 @@ ul.list > li:first-child { border-top: 0; }
       promos: []
     };
 
-    // 설문·부업: 로그인 기반 개인화 서비스 3곳. 매일 데이터 갱신 없이 고정 카드로 둔다.
-    const SURVEY_ITEMS = [
-      {
-        key: "embrain", name: "엠브레인 패널파워", badge: "현금 1만 원~", summary: "설문 · 좌담회",
-        url: "https://www.panel.co.kr",
-        specs: [
-          ["출금", "현금 10,000원~ (수수료 0원, 월 2회) / 네이버페이 5,000원~ / 상품권 3,000원~"],
-          ["소멸", "3년 미참여 시"]
-        ],
-        tip: "일반 설문 외 온라인·오프라인 좌담회(3.5~6만 원) 공고 확인이 핵심"
-      },
-      {
-        key: "panelnow", name: "패널나우", badge: "현금 2,000원~", summary: "설문 · 퀵폴",
-        url: "https://www.panelnow.co.kr",
-        specs: [
-          ["출금", "현금 2,000원~ (수수료 0원, 매주 입금) / 기프티콘 최소 금액 없음"],
-          ["소멸", "<span class=\"warn\">6개월 미활동 시 소멸</span> (가끔 퀵폴 투표라도 참여해 유지)"]
-        ],
-        tip: "탈락해도 50P 적립, 소액 현금화 가장 빠름"
-      },
-      {
-        key: "aiworks", name: "에이아이웍스 (aiWorks)", badge: "현금 5,000P~", summary: "AI 학습 데이터",
-        url: "https://www.aiworks.co.kr",
-        specs: [
-          ["출금", "현금 5,000P~ (1P=1원, 사업소득 3.3% 원천징수)"],
-          ["특징", "사진 촬영·음성 녹음·텍스트 분류 등 AI 학습 데이터 수집·가공 (iOS 앱/웹 지원)"]
-        ],
-        tip: "상시 일감이 아니므로 프로젝트 열릴 때만 골라 참여"
-      }
-    ];
+    // 패널나우: 퀵폴·설문 목록. 매일 갱신은 tools/build-panelnow.py 가 PANELNOW_FEED 를 다시 채운다.
+    // === PANELNOW_FEED:BEGIN — tools/build-panelnow.py 가 갱신한다. 손으로 고치지 말 것 ===
+    const PANELNOW_FEED = {
+      "updated_date": "2026-12-16",
+      "source": "https://www.panelnow.co.kr/quickpoll",
+      "note": "비로그인 상태에서는 대표·공통 설문만 보여요. 로그인하면 내게 온 맞춤 설문이 더 열립니다.",
+      "quickpolls": [
+        {
+          "id": "qp_20261216",
+          "title": "🤍 친구나 연인의 사소한 배려 중 가장 고마운 것은? 🎁",
+          "point": 6,
+          "sta": "2026.12.16",
+          "end": "2026.12.22",
+          "votes": 10923,
+          "isNew": true
+        },
+        {
+          "id": "qp_20261215",
+          "title": "🐟 우리 동네 '붕세권' 지수를 별점으로 매긴다면? ⭐",
+          "point": 3,
+          "sta": "2026.12.15",
+          "end": "2026.12.21",
+          "votes": 15692,
+          "isNew": false
+        },
+        {
+          "id": "qp_20261214",
+          "title": "📖 편리한 기술 대신 아직은 직접 하는 게 더 좋은 활동은? ✍️",
+          "point": 3,
+          "sta": "2026.12.14",
+          "end": "2026.12.20",
+          "votes": 17332,
+          "isNew": false
+        },
+        {
+          "id": "qp_20261213",
+          "title": "🍲 겨울철 집에서 가장 자주 해 먹는 한 끼는? 🥄",
+          "point": 3,
+          "sta": "2026.12.13",
+          "end": "2026.12.17",
+          "votes": 17931,
+          "isNew": false
+        },
+        {
+          "id": "qp_20261212",
+          "title": "🎉 좋은 소식을 전했을 때, 가장 기분 좋은 반응은? 🤗",
+          "point": 3,
+          "sta": "2026.12.12",
+          "end": "2026.12.16",
+          "votes": 18025,
+          "isNew": false
+        }
+      ],
+      "surveys": [
+        {
+          "id": "s_p022",
+          "no": "p022",
+          "kind": "기본 조사",
+          "title": "귀하의 가정에 있는 전자제품을 모두 선택해주세요.",
+          "loi": "",
+          "reward": "문항당 1P",
+          "settle": "실시간 적립",
+          "note": "기본 조사를 마쳐야 다른 설문·이벤트에 참여할 수 있어요",
+          "isNew": false
+        },
+        {
+          "id": "s_r42345",
+          "no": "r42345",
+          "kind": "일반 조사",
+          "title": "일반인 의견 조사",
+          "loi": "약 20분",
+          "reward": "850P",
+          "settle": "실시간 적립",
+          "isNew": false
+        },
+        {
+          "id": "s_r23710",
+          "no": "r23710",
+          "kind": "일반 조사",
+          "title": "쇼핑 관련 조사",
+          "loi": "약 15분",
+          "reward": "670P",
+          "settle": "실시간 적립",
+          "isNew": false
+        },
+        {
+          "id": "s_b36835",
+          "no": "b36835",
+          "kind": "보너스 조사",
+          "title": "<패널나우를 똑똑하게 이용하는 방법> 설문조사 [기본]편",
+          "loi": "약 3분",
+          "reward": "50P",
+          "settle": "실시간 적립",
+          "isNew": false
+        },
+        {
+          "id": "s_b33291",
+          "no": "b33291",
+          "kind": "보너스 조사",
+          "title": "★ 수요 득템 퀴즈 1 ★(선착순마감)",
+          "loi": "약 1분",
+          "reward": "100P",
+          "settle": "실시간 적립",
+          "isNew": false
+        },
+        {
+          "id": "s_a34038",
+          "no": "a34038",
+          "kind": "제휴 조사",
+          "title": "글로벌 파트너사 조사",
+          "loi": "약 10분",
+          "reward": "450P",
+          "settle": "추후 적립",
+          "note": "해외 조사라 도중에 끊길 수 있어요 · 포인트는 마감 후(최대 45일)",
+          "isNew": false
+        }
+      ]
+    };
+    // === PANELNOW_FEED:END ===
+
+    // 에이아이웍스: 열린 포인트 프로젝트와 재택 모집 공고. 화면에 그대로 실리는 정적 목록(확인한 날짜 함께 표시).
+    const AIWORKS_FEED = {
+      updated_date: "2026-12-16",
+      source: "https://aiworksplus.com/",
+      projects_total: 274,
+      projects_note: "274건 중 지금 참여할 수 있는 포인트 프로젝트가 없어요. 진행 중으로 보이는 2건은 0P 내부 점검 항목이라 뺐어요.",
+      recruit_scanned: 30,
+      projects: [],
+      recruit: [
+        {
+          id: "aw_r1",
+          title: "대국민 참여형 AI 안전 파수꾼 모집 — AI 안전 파수꾼단",
+          label: "재택",
+          pay: "회사 내규",
+          note: "모집지원 30건 중 지금 열려 있는 공고 · 상세와 지원은 로그인 후",
+          url: "https://aiworksplus.com/join/recruitment/list",
+          isNew: true
+        }
+      ]
+    };
 
     // === PANELPOWER_FEED:BEGIN — tools/build-panelpower.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELPOWER_FEED = {
@@ -1197,9 +1321,26 @@ ul.list > li:first-child { border-top: 0; }
         secondary: (feed, done, total) => ({ value: `${Math.max(0, total - done)}건`, label: "남은 링크" }),
         footNote: "링크부 포인트는 링크를 열어 실제로 방문해야 집계돼요. 하루 30회까지 적립되고, 완료·실패 표시는 My Dashboard에 연결된 기기끼리 맞춰집니다."
       },
-      survey: {
-        name: "설문·부업", tabs: [],
-        footNote: "설문·부업 사이트는 로그인 후 이용하는 개인화 서비스예요. 출금 조건은 각 사이트 정책에 따라 바뀔 수 있으니 출금 전에 한 번 더 확인하세요. 오늘 확인 체크는 날짜가 바뀌면 새로 시작되고, My Dashboard에 연결된 기기끼리 맞춰집니다."
+      panelnow: {
+        name: "패널나우", feedKey: null, fallback: null,
+        source: "https://www.panelnow.co.kr/survey",
+        tabs: [
+          { key: "all", label: "전체" },
+          { key: "survey", label: "설문조사" },
+          { key: "quickpoll", label: "퀵폴" },
+          { key: "new", label: "NEW만 보기" }
+        ],
+        footNote: "패널나우 공개 목록이에요. 퀵폴은 로그인 없이도 투표할 수 있고, 설문은 로그인 후 내게 온 조사까지 열려요. 6개월 미활동이면 포인트가 소멸하니 가끔 퀵폴이라도 참여해 유지하세요. 확인 체크는 My Dashboard에 연결된 기기끼리 맞춰집니다."
+      },
+      aiworks: {
+        name: "에이아이웍스", feedKey: null, fallback: null,
+        source: "https://aiworksplus.com/",
+        tabs: [
+          { key: "all", label: "전체" },
+          { key: "point", label: "포인트 프로젝트" },
+          { key: "recruit", label: "재택 모집" }
+        ],
+        footNote: "에이아이웍스(aiworks plus) 공개 목록이에요. 포인트는 5,000P부터 현금 정산되고(1P=1원, 사업소득 3.3% 원천징수), 프로젝트·모집은 상시가 아니라 열릴 때만 골라 참여하는 구조예요. 확인 체크는 My Dashboard에 연결된 기기끼리 맞춰집니다."
       },
       panelpower: {
         name: "패널파워", feedKey: null, fallback: null,
@@ -1233,11 +1374,15 @@ ul.list > li:first-child { border-top: 0; }
       return tabKeys(svc).includes(saved) ? saved : "all";
     };
 
-    // 설문·부업과 패널파워는 저장소 피드 없이 index.html에 실린 정적 데이터를 쓴다
-    const NO_FEED = s => s === "survey" || s === "panelpower";
+    // 패널나우와 에이아이웍스는 저장소 피드 없이 index.html에 실린 정적 데이터를 쓴다
+    const NO_FEED = s => s === "panelnow" || s === "panelpower" || s === "aiworks";
+    // 예전 ‘설문·부업(#survey)’ 링크는 패널나우 탭으로 보낸다
+    if (location.hash === "#survey") {
+      history.replaceState(null, "", location.pathname + location.search + "#panelnow");
+    }
     let service = svcFromHash();
     let FEED = NO_FEED(service) ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
-    let currentTab = service === "survey" ? "all" : savedTab(service);
+    let currentTab = NO_FEED(service) ? "all" : savedTab(service);
     let hideDone = sessionStorage.getItem("npay_hide_done") === "1";
 
     // ---------- 체크 상태: "" 안 함 · "done" 완료 · "failed" 적립 실패 ----------
@@ -1487,8 +1632,12 @@ ul.list > li:first-child { border-top: 0; }
     }
 
     function render() {
-      if (service === "survey") {
-        renderSurvey();
+      if (service === "panelnow") {
+        renderPanelnow();
+        return;
+      }
+      if (service === "aiworks") {
+        renderAiworks();
         return;
       }
       if (service === "panelpower") {
@@ -1502,71 +1651,236 @@ ul.list > li:first-child { border-top: 0; }
       renderNpay();
     }
 
-    /* 설문·부업: 오늘 날짜별 확인 체크(기기 간 동기화는 기존 탭과 같은 mp_checks). */
     const todayStr = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
-    const surveyId = (it, today) => `survey_${it.key}_${today}`;
     const CHECK_OK = `<svg class="ic-ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>`;
+    const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-    function renderSurveyCard(it, today) {
-      const id = surveyId(it, today);
+    /* 패널나우: 설문조사·퀵폴 목록. 데이터는 tools/build-panelnow.py 가 PANELNOW_FEED 를 다시 채운다. */
+    const pnKey = id => "pn_" + id;
+    const pnNum = n => Number(n || 0).toLocaleString("ko-KR");
+    const pnDay = d => (d ? d.replace(/\./g, "-").slice(5).replace("-", "/") : "");
+    const pnRange = (a, b) => {
+      if (!a || !b) return "";
+      return a.slice(0, 4) === b.slice(0, 4) ? `${pnDay(a)}~${pnDay(b)}` : `${a}~${b}`;
+    };
+
+    function pnItem(it) {
+      const id = pnKey(it.id);
       const done = isDone(id);
-      const specs = it.specs.map(s => `<div class="spec"><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join("");
-      const mark = done ? "오늘 확인함" : "오늘 아직 확인 전";
+      const mark = done ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인";
+      const isPoll = it.point != null;
+      const pills = [];
+      if (it.isNew) pills.push(`<span class="pill new">NEW</span>`);
+      if (isPoll) {
+        pills.push(`<span class="pill type">퀵폴</span>`);
+        if (pnDay(it.end) === pnDay(todayStr())) pills.push(`<span class="pill hot">오늘 마감</span>`);
+      } else {
+        pills.push(`<span class="pill type">${esc(it.kind)}</span>`);
+      }
+      pills.push(`<span class="pill reward">${isPoll ? it.point + "P" : esc(it.reward)}</span>`);
+      const meta = isPoll
+        ? [pnRange(it.sta, it.end), `투표 ${pnNum(it.votes)}`].filter(Boolean).join(" · ")
+        : [`#${it.no}`, it.loi, it.settle, it.note].filter(Boolean).map(esc).join(" · ");
       return `
-        <article class="scard${done ? " done" : ""}" data-id="${id}">
-          <div class="scard-head">
-            <button class="check-btn" type="button" aria-label="${mark} · 누르면 ${done ? "해제" : "오늘 확인 체크"}" title="${mark} · 누르면 ${done ? "해제" : "오늘 확인 체크"}" aria-pressed="${done}">${CHECK_OK}</button>
-            <div class="body">
-              <div class="line">
-                <h3 class="name">${it.name}</h3>
-                <span class="pill reward">${it.badge}</span>
-              </div>
-              <p class="note">${it.summary}</p>
+        <li class="item${done ? " done" : ""}" data-id="${id}">
+          <button class="check-btn" type="button" aria-label="${mark}" title="${mark}" aria-pressed="${done}">${CHECK_OK}</button>
+          <div class="body">
+            <div class="line">
+              <span class="name">${esc(it.title)}</span>
+              ${pills.join("")}
             </div>
+            <p class="note">${meta}</p>
           </div>
-          <dl class="specs">${specs}</dl>
-          <p class="tip"><b>팁</b>${it.tip}</p>
-          <div class="scard-foot">
-            <span class="today-mark">${mark}</span>
-            <a class="go-link" href="${it.url}" target="_blank" rel="noopener noreferrer">사이트 열기</a>
-          </div>
-        </article>`;
+          <a class="go-link" href="${isPoll ? "https://www.panelnow.co.kr/quickpoll/live" : "https://www.panelnow.co.kr/survey"}" target="_blank" rel="noopener noreferrer">${isPoll ? "투표" : "참여"}</a>
+        </li>`;
     }
 
-    function renderSurvey() {
+    function renderPanelnow() {
       syncNav();
-      document.querySelector(".filterbar").hidden = true;
-      document.getElementById("hint").hidden = true;
-      document.getElementById("statWonLabel").textContent = "오늘 확인한 서비스";
-      document.getElementById("statDoneLabel").textContent = "가장 낮은 현금 출금";
-      document.getElementById("statPromoLabel").textContent = "미활동 시 소멸";
-      const today = todayStr();
-      const doneCount = SURVEY_ITEMS.filter(it => isDone(surveyId(it, today))).length;
-      document.getElementById("dateBadge").textContent = today + " 기준";
-      document.getElementById("statWon").textContent = String(doneCount);
-      document.getElementById("statUnit").textContent = `/ ${SURVEY_ITEMS.length}`;
-      document.getElementById("progBar").style.width = (doneCount / SURVEY_ITEMS.length * 100).toFixed(1) + "%";
-      document.getElementById("statDone").textContent = "2,000원";
-      document.getElementById("statFail").textContent = "";
-      document.getElementById("statPromo").textContent = "6개월";
-      document.getElementById("footNote").textContent = SERVICES.survey.footNote;
-      document.getElementById("footLead").textContent = "출금 조건은 각 사이트 공지 기준";
-      document.getElementById("footSource").hidden = true;
-
+      const feed = PANELNOW_FEED || { quickpolls: [], surveys: [] };
+      const polls = feed.quickpolls || [], surveys = feed.surveys || [];
       const root = document.getElementById("content");
+      const total = polls.length + surveys.length;
+      const doneCount = [...polls, ...surveys].filter(it => isDone(pnKey(it.id))).length;
+      const newCount = [...polls, ...surveys].filter(it => it.isNew).length;
+
+      document.getElementById("statWonLabel").textContent = "오늘 확인";
+      document.getElementById("statWon").textContent = String(doneCount);
+      document.getElementById("statUnit").textContent = `/ ${total}`;
+      document.getElementById("progBar").style.width = (total ? doneCount / total * 100 : 0).toFixed(1) + "%";
+      document.getElementById("statDoneLabel").textContent = "진행 중 퀵폴";
+      document.getElementById("statDone").textContent = `${polls.length}건`;
+      document.getElementById("statFail").textContent = "";
+      document.getElementById("statPromoLabel").textContent = "신규(NEW)";
+      document.getElementById("statPromo").textContent = `${newCount}건`;
+      document.getElementById("dateBadge").textContent = feed.updated_date ? feed.updated_date + " 기준" : "준비 중";
+      document.getElementById("footNote").textContent = SERVICES.panelnow.footNote;
+      document.getElementById("footLead").textContent = "패널나우 공개 목록 기준";
+      const footSource = document.getElementById("footSource");
+      footSource.hidden = false;
+      footSource.textContent = "패널나우에서 참여";
+      footSource.href = "https://www.panelnow.co.kr/";
+
+      const filterbar = document.querySelector(".filterbar");
+      const hint = document.getElementById("hint");
+      if (!total) {
+        filterbar.hidden = true;
+        hint.hidden = true;
+        root.innerHTML = `
+          <section class="soon">
+            <h3>패널나우 목록을 준비하고 있어요.</h3>
+            <p>매일 업데이트 때 퀵폴·설문 목록을 이곳에 채울게요. 그 전까지는 패널나우에서 바로 확인하세요.</p>
+            <a class="btn-primary" href="https://www.panelnow.co.kr/quickpoll" target="_blank" rel="noopener">패널나우 열기</a>
+          </section>`;
+        return;
+      }
+      filterbar.hidden = false;
+      hint.hidden = false;
+      hint.textContent = "체크 원을 누르면 확인 표시가 되고, ‘참여·투표’를 누른 항목도 자동으로 확인 처리돼요.";
+
+      const onlyNew = currentTab === "new";
+      const pick = list => list.filter(x => (!onlyNew || x.isNew) && (!hideDone || !isHandled(pnKey(x.id))));
+      const parts = [];
+      if (currentTab === "all" || currentTab === "survey" || onlyNew) {
+        const v = pick(surveys);
+        const empty = onlyNew ? "이번 업데이트에 새로 뜬 설문은 없어요."
+          : hideDone ? "설문을 모두 확인했어요!" : "지금은 공개된 설문이 없어요.";
+        parts.push(block("설문조사", v.length, v.map(pnItem).join(""), empty, "a-sv"));
+      }
+      if (currentTab === "all" || currentTab === "quickpoll" || onlyNew) {
+        const v = pick(polls);
+        const empty = onlyNew ? "이번 업데이트에 새로 시작한 퀵폴은 없어요."
+          : hideDone ? "진행 중인 퀵폴을 모두 확인했어요!" : "지금은 진행 중인 퀵폴이 없어요.";
+        parts.push(block("퀵폴", v.length, v.map(pnItem).join(""), empty, "a-qp"));
+      }
+
       root.innerHTML = `
-        <div class="limit"><p><b>로그인 기반 개인화 서비스 ${SURVEY_ITEMS.length}곳</b> · 체크 원을 누르거나 사이트를 열면 오늘 확인으로 남아요</p><span>오늘 ${doneCount} / ${SURVEY_ITEMS.length}</span></div>
-        <div class="survey-grid">${SURVEY_ITEMS.map(it => renderSurveyCard(it, today)).join("")}</div>`;
-      root.querySelectorAll(".scard").forEach(el => {
+        <div class="limit"><p><b>퀵폴 ${polls.length}건 · 설문 ${surveys.length}건</b> · 현금 2,000원~ 출금 · 6개월 미활동 시 소멸</p><span>${esc(feed.updated_date || "")} 기준</span></div>
+        <div class="board${parts.length === 2 ? " duo" : ""}">${parts.join("")}</div>
+        <p class="noteline">${esc(feed.note || "")}</p>`;
+      bindChecks(root, pnKey);
+    }
+
+    /* 에이아이웍스: 열린 포인트 프로젝트와 재택 모집 공고. */
+    const awKey = id => "aw_" + id;
+
+    function awItem(it) {
+      const id = awKey(it.id);
+      const done = isDone(id);
+      const mark = done ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인";
+      return `
+        <li class="item${done ? " done" : ""}" data-id="${id}">
+          <button class="check-btn" type="button" aria-label="${mark}" title="${mark}" aria-pressed="${done}">${CHECK_OK}</button>
+          <div class="body">
+            <div class="line">
+              <span class="name">${esc(it.title)}</span>
+              ${it.isNew ? `<span class="pill new">NEW</span>` : ""}
+              <span class="pill type">${esc(it.label)}</span>
+              <span class="pill reward">${esc(it.pay)}</span>
+            </div>
+            <p class="note">${esc(it.note || "")}</p>
+          </div>
+          <a class="go-link" href="${it.url || "https://aiworksplus.com/join/recruitment/list"}" target="_blank" rel="noopener noreferrer">보기</a>
+        </li>`;
+    }
+
+    function renderAiworks() {
+      syncNav();
+      const feed = AIWORKS_FEED || { projects: [], recruit: [] };
+      const projects = feed.projects || [], recruit = feed.recruit || [];
+      const root = document.getElementById("content");
+      const today = todayStr();
+      const dayId = `aw_day_${today}`;
+      const dayDone = isDone(dayId);
+      const total = projects.length + recruit.length + 1;
+      const doneCount = [...projects, ...recruit].filter(it => isDone(awKey(it.id))).length + (dayDone ? 1 : 0);
+
+      document.getElementById("statWonLabel").textContent = "오늘 확인";
+      document.getElementById("statWon").textContent = String(doneCount);
+      document.getElementById("statUnit").textContent = `/ ${total}`;
+      document.getElementById("progBar").style.width = (total ? doneCount / total * 100 : 0).toFixed(1) + "%";
+      document.getElementById("statDoneLabel").textContent = "열린 포인트 프로젝트";
+      document.getElementById("statDone").textContent = `${projects.length}건`;
+      document.getElementById("statFail").textContent = "";
+      document.getElementById("statPromoLabel").textContent = "재택 모집";
+      document.getElementById("statPromo").textContent = `${recruit.length}건`;
+      document.getElementById("dateBadge").textContent = feed.updated_date ? feed.updated_date + " 기준" : "준비 중";
+      document.getElementById("footNote").textContent = SERVICES.aiworks.footNote;
+      document.getElementById("footLead").textContent = "aiworksplus.com 공개 목록 기준";
+      const footSource = document.getElementById("footSource");
+      footSource.hidden = false;
+      footSource.textContent = "에이아이웍스 열기";
+      footSource.href = "https://aiworksplus.com/";
+
+      const filterbar = document.querySelector(".filterbar");
+      const hint = document.getElementById("hint");
+      filterbar.hidden = false;
+      hint.hidden = false;
+      hint.textContent = "체크 원을 누르면 확인 표시가 되고, ‘보기’를 누른 항목도 자동으로 확인 처리돼요.";
+
+      const showPoint = currentTab === "all" || currentTab === "point";
+      const showRecruit = currentTab === "all" || currentTab === "recruit";
+      const parts = [];
+      if (showPoint) {
+        const v = projects.filter(x => !hideDone || !isHandled(awKey(x.id)));
+        const body = v.length
+          ? `<ul class="list">${v.map(awItem).join("")}</ul>`
+          : `<div class="infocard">
+               <h3>지금은 참여할 수 있는 포인트 프로젝트가 없어요</h3>
+               <p>${esc(feed.projects_note || "프로젝트는 상시가 아니라 열릴 때만 올라와요. 열리면 여기에 모아 둘게요.")}</p>
+               <ul class="tips">
+                 <li><b>정산</b>5,000P부터 현금 (1P=1원, 사업소득 3.3% 원천징수)</li>
+                 <li><b>일감</b>상시가 아니라 프로젝트가 열릴 때만 골라 참여</li>
+                 <li><b>알림</b>새 프로젝트는 aiworksplus.com ‘바로참여’에서 확인</li>
+               </ul>
+               <a class="btn-primary" href="https://aiworksplus.com/" target="_blank" rel="noopener">에이아이웍스 열기</a>
+             </div>`;
+        parts.push(`<section class="sec"><div class="day">포인트 프로젝트<span>${v.length}건</span></div>${body}</section>`);
+      }
+      if (showRecruit) {
+        const v = recruit.filter(x => !hideDone || !isHandled(awKey(x.id)));
+        const empty = hideDone ? "재택 모집 공고를 모두 확인했어요!" : "지금 열려 있는 재택 모집 공고가 없어요.";
+        parts.push(block("재택 모집", v.length, v.map(awItem).join(""), empty, "a-rc"));
+      }
+
+      const dayItem = `
+        <li class="item${dayDone ? " done" : ""}" data-id="${dayId}">
+          <button class="check-btn" type="button" aria-label="${dayDone ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인"}" title="${dayDone ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인"}" aria-pressed="${dayDone}">${CHECK_OK}</button>
+          <div class="body">
+            <div class="line">
+              <span class="name">오늘 새 프로젝트·모집 공고 확인</span>
+              <span class="pill type">하루 1회</span>
+            </div>
+            <p class="note">로그인 전에는 목록만 보여요 · 지원·참여는 로그인 후</p>
+          </div>
+          <a class="go-link" href="https://aiworksplus.com/join/recruitment/list" target="_blank" rel="noopener noreferrer">모집지원</a>
+        </li>`;
+
+      root.innerHTML = `
+        <div class="limit"><p><b>모집지원 ${feed.recruit_scanned || 30}건 확인</b> · 재택 ${recruit.length}건 모집 중 · 프로젝트 ${feed.projects_total || 274}건 중 포인트 ${projects.length}건</p><span>${esc(feed.updated_date || "")} 기준</span></div>
+        <div class="board${parts.length === 2 ? " duo" : ""}">${parts.join("")}</div>
+        <div class="board"><section class="sec"><div class="day">오늘 확인<span>1건</span></div><ul class="list">${dayItem}</ul></section></div>`;
+      bindChecks(root, awKey);
+      const dayEl = root.querySelector(".item[data-id='" + dayId + "']");
+      if (dayEl) dayEl.querySelector(".check-btn").addEventListener("click", () => {
+        setStatus(dayId, isDone(dayId) ? "" : "done");
+        render();
+      });
+    }
+
+    /* 패널나우·에이아이웍스 공통: 체크 원과 ‘참여’ 링크 처리 */
+    function bindChecks(root, keyFn) {
+      root.querySelectorAll(".item").forEach(el => {
         const id = el.getAttribute("data-id");
         el.querySelector(".check-btn").addEventListener("click", () => {
           setStatus(id, isDone(id) ? "" : "done");
           render();
         });
-        el.querySelector(".go-link").addEventListener("click", () => {
+        const link = el.querySelector(".go-link");
+        if (link) link.addEventListener("click", () => {
           if (!isDone(id)) { setStatus(id, "done"); setTimeout(render, 180); }
         });
       });
@@ -1762,7 +2076,7 @@ ul.list > li:first-child { border-top: 0; }
       if (next === service) return;
       service = next;
       FEED = NO_FEED(service) ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
-      currentTab = service === "survey" ? "all" : savedTab(service);
+      currentTab = NO_FEED(service) ? "all" : savedTab(service);
       buildTabs();
       render();
       window.scrollTo(0, 0);

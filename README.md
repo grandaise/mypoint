@@ -11,9 +11,9 @@ GitHub Pages로 서비스됩니다.
 - **업데이트 방법**: 템플릿의 `DEFAULT_FEED`를 새 날짜 데이터로 고친 뒤 `build.py`를 돌리고, **`gh-pages` 브랜치로 push**하면 1분 안에 사이트에 반영됩니다.
   (GitHub Pages가 이 저장소의 `gh-pages` 브랜치 `/`를 바라보고 있습니다. 피클 앱 토큰에는 Pages 설정 변경 권한이 없어서, 소스 브랜치는 웹 화면에서만 바꿀 수 있습니다.)
 - 이 작업장의 체크아웃은 푸시 설정이 `main`과 `gh-pages` 두 브랜치에 동시에 반영되도록 맞춰져 있습니다(두 브랜치 내용은 항상 같습니다). 그냥 `git push` 하면 됩니다.
-- 상단 탭: `네이버페이`(기본) / `링크부`(`#linksboo`) / `설문·부업`(`#survey`) / `패널파워`(`#panelpower`). 링크부 탭에는 2026-12-16 기준 linksboo.com의 `+30 P`·`+20 P` 링크 36건(YouTube 표시 제외)과 하루 최대 30회 적립 안내가 들어 있고, 네이버페이 탭과 같은 방식으로 완료 체크(`localStorage`의 `done_lb_*`)·필터(`+30 P` / `+20 P`)·완료 숨기기·남은 링크 수를 씁니다.
+- 상단 탭: `네이버페이`(기본) / `링크부`(`#linksboo`) / `패널파워`(`#panelpower`) / `패널나우`(`#panelnow`) / `에이아이웍스`(`#aiworks`) — 2026-12-16에 `설문·부업`(`#survey`) 탭을 빼고 패널나우·에이아이웍스 탭으로 나눴습니다. `#survey` 로 들어오면 `#panelnow` 로 바꿔 줍니다. 링크부 탭에는 2026-12-16 기준 linksboo.com의 `+30 P`·`+20 P` 링크 36건(YouTube 표시 제외)과 하루 최대 30회 적립 안내가 들어 있고, 네이버페이 탭과 같은 방식으로 완료 체크(`localStorage`의 `done_lb_*`)·필터(`+30 P` / `+20 P`)·완료 숨기기·남은 링크 수를 씁니다.
   매일 갱신할 때는 `LINKSBOO_FEED.clicks`를 `DEFAULT_FEED.clicks`와 같은 모양(id는 `lb_`로 시작)으로 새로 채우면 됩니다.
-- 설문·부업 탭: 엠브레인 패널파워(`panel.co.kr`)·패널나우(`panelnow.co.kr`)·에이아이웍스(`aiworks.co.kr`) 3곳의 바로가기, 출금 조건·소멸 기준·실전 팁 카드. 각 카드는 오늘 확인 체크(`mp_checks`의 `survey_<key>_<YYYY-MM-DD>` — 날짜가 바뀌면 새로 시작, 기기 간 동기화도 기존 탭과 같음)와 `사이트 열기`(`target="_blank" rel="noopener noreferrer"`) 버튼을 가집니다.
+- 설문·부업 탭은 없앴습니다. 엠브레인 출금·소멸 조건은 패널파워 탭 목록의 footer 안내로, 패널나우·에이아이웍스의 출금·정산 조건은 각 탭의 목록 위 한 줄과 footer 안내로 옮겼습니다.
 - 패널파워 탭(`#panelpower`, 2026-12-16 추가): 엠브레인 패널파워(`panel.co.kr`) 공개 목록을 정적 데이터로 보여 줍니다.
   - 좌담회 참여: `https://panel.co.kr/api/main/survey-offline/slices` — `resPayTpCd`가 `D`면 `100,000원~`(최소 금액), `E`면 `400,000원`(정액). 마감일은 API에 없습니다.
   - 조사참여: `https://panel.co.kr/api/main/survey-online/public-list?webAppGb=web` — `payTpCd`가 `1`이고 `srvPaySta`≠`srvPay`면 `500원~700원`, 아니면 `1,600원`. 기간은 `srvStaDt`~`srvEndDt`.
@@ -21,5 +21,14 @@ GitHub Pages로 서비스됩니다.
   - `NEW` 배지: `panelpower-state.json`에 없던 `srvNo`/`surveyId`가 새로 들어오면 `isNew: true`. 첫 수집(2026-12-16)은 상태 파일이 없어 조사참여 중 `srvStaDt`가 12/15·12/16인 것을 NEW로 봤고, 좌담회는 날짜 필드가 없어 모두 false입니다.
   - 테스트·0원 항목(`테스트`가 들어간 이름, `srvPay` 0, 이미 끝난 조사)은 목록에서 빼고 건수만 footer에 표시합니다.
   - 확인 체크는 `mp_checks`의 `pp_<번호>`(기기 간 동기화 동일), `참여`는 `https://panel.co.kr/` 새 탭. 필터는 `전체`/`좌담회`/`조사참여`/`NEW만 보기` + 완료 숨기기.
+- 패널나우 탭(`#panelnow`, 2026-12-16 추가): 패널나우 공개 목록 두 가지를 함께 보여 줍니다.
+  - 퀵폴: `https://www.panelnow.co.kr/quickpoll/live` 와 같은 진행 중 퀵폴 5건(제목·포인트·참여 기간·투표수). 오늘 시작했거나 직전 상태 파일에 없던 항목에 `NEW`, 오늘 끝나는 항목에 `오늘 마감` 배지.
+  - 설문조사: `https://www.panelnow.co.kr/survey` 에서 로그인 없이 보이는 6건(기본 p022·일반 r42345/r23710·보너스 b36835/b33291·제휴 a34038)을 번호·분류·응답시간·적립일정·포인트로 보여 줍니다. 개인 맞춤 설문은 로그인 후에 더 열린다는 안내를 목록 아래에 붙였습니다.
+  - 확인 체크는 `mp_checks`의 `pn_<id>`(기기 간 동기화 동일), `투표`·`참여`는 패널나우 새 탭. 필터는 `전체`/`설문조사`/`퀵폴`/`NEW만 보기` + 완료 숨기기, 넓은 화면에서는 `설문조사 | 퀵폴` 두 칸.
+  - **갱신 방법**: 저장소 루트에서 `python3 tools/build-panelnow.py` — 퀵폴은 앱과 같은 서명 헤더로 `api.panelnow.co.kr`의 `shared/today-quickpoll`·`shared/quickpolls`를 부르고, 설문은 `/survey` HTML의 `ng-state` 번역표(`survey_visitors_*`)를 읽어 `PANELNOW_FEED` 블록(자동 생성 구역)을 다시 채우고 `panelnow-state.json`을 남깁니다.
+  - 이 작업장 네트워크에서는 퀵폴 API가 403으로 막혀서, 그럴 때는 직전 퀵폴 목록을 유지하고 경고만 출력합니다. 브라우저로 확인한 목록을 넣으려면 `python3 tools/build-panelnow.py --quickpolls-json 파일.json`(형식 `[{"title","point","sta","end","votes"}]`)을 쓰면 됩니다. 설문은 API 없이도 매번 새로 읽습니다.
+- 에이아이웍스 탭(`#aiworks`, 2026-12-16 추가): `aiworksplus.com`(구 aiworks.co.kr) 공개 목록을 확인해 채운 정적 목록입니다.
+  - 포인트 프로젝트: 2026-12-16 기준 274건 모두 마감이거나 0P 내부 점검 항목이라 열린 포인트 프로젝트가 없습니다. 그래서 목록 자리에 “지금은 참여할 수 있는 포인트 프로젝트가 없어요” 안내 카드(5,000P부터 현금 정산·1P=1원·3.3% 원천징수, 상시 일감 아님)를 둡니다. 프로젝트가 열리면 `AIWORKS_FEED.projects`에 `{id,title,label,pay,note,url,isNew}`를 넣으면 그대로 목록으로 나옵니다(체크 `aw_<id>`).
+  - 재택 모집: 모집지원 목록(`https://aiworksplus.com/join/recruitment/list`)의 `#재택` 30건 중 열려 있는 1건(AI 안전 파수꾼단)을 보여 주고, 하루 1회 “오늘 확인” 체크(`aw_day_<YYYY-MM-DD>`)를 함께 둡니다. 공고 상세·지원은 로그인 후에 열립니다.
 - 체크 상태: 체크 원을 누를 때마다 안 함 → 완료 → 적립 실패 → 안 함. 적립 실패는 적립액·완료 수·전체 수에서 빠집니다.
 - 기기 간 동기화: My Dashboard(news-feed)가 같은 기기에 저장해 둔 GitHub 토큰(`localStorage`의 `token`)으로 비공개 저장소 `grandaise/my-data`의 `mypoint.json`을 읽고 씁니다. 항목마다 바꾼 시각을 기억해 더 늦게 바꾼 쪽을 따르고, 90일 지난 기록은 정리합니다. 토큰이 없는 기기는 그 기기에만 저장됩니다(오른쪽 위 '이 기기만').
