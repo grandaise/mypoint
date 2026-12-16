@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
-<title>네이버페이 적립함</title>
+<title>적립함</title>
 <style>
 /* ============================================================
    Roboto (Apache License 2.0) — 비애플 기기 숫자 폴백, woff2 Base64 내장
@@ -106,6 +106,17 @@ a:hover{text-decoration:underline}
 .gnav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;max-width:1024px;margin:0 auto;padding:0 22px}
 .brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
 .brand i{width:18px;height:18px;border-radius:5px;background:var(--grad)}
+.svc{display:flex;align-items:stretch;gap:20px;height:100%}
+.svc .brand{margin-right:2px}
+.svc-tab{position:relative;display:flex;align-items:center;font-size:14px;font-weight:400;letter-spacing:-.035em;color:var(--ink-2);white-space:nowrap}
+.svc-tab:hover{color:var(--ink);text-decoration:none}
+.svc-tab.active{color:var(--ink);font-weight:600}
+.svc-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--ink)}
+.btn-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:980px;background:var(--blue);color:#fff;font-size:16px;letter-spacing:-.03em;transition:background .2s}
+.btn-pill:hover{background:var(--blue-hover);text-decoration:none}
+.soon{padding:44px 24px;border-radius:var(--r);background:var(--tile);box-shadow:var(--shadow);text-align:center}
+.soon h3{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.045em;line-height:1.25;word-break:keep-all}
+.soon p{max-width:26em;margin:10px auto 22px;font-size:15px;letter-spacing:-.035em;color:var(--ink-2);word-break:keep-all}
 .gnav-date{font-size:12px;color:var(--ink-2);letter-spacing:-.03em;white-space:nowrap}
 
 /* ============================================================
@@ -246,7 +257,11 @@ a:hover{text-decoration:underline}
 <body>
   <nav class="gnav" aria-label="사이트">
     <div class="gnav-in">
-      <span class="brand"><i aria-hidden="true"></i>네이버페이 적립함</span>
+      <div class="svc" aria-label="서비스">
+        <span class="brand" title="적립함"><i aria-hidden="true"></i></span>
+        <a class="svc-tab active" href="#npay" data-svc="npay">네이버페이</a>
+        <a class="svc-tab" href="#linksboo" data-svc="linksboo">링크부</a>
+      </div>
       <span class="gnav-date" id="dateBadge">2026-12-16 업데이트</span>
     </div>
   </nav>
@@ -258,7 +273,7 @@ a:hover{text-decoration:underline}
       <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
       <div class="highlights">
         <div class="hl"><b id="statDone">0 / 23</b><span>클릭 적립 완료</span></div>
-        <div class="hl"><b id="statPromo">7건</b><span>12월 결제 혜택</span></div>
+        <div class="hl"><b id="statPromo">7건</b><span id="statPromoLabel">12월 결제 혜택</span></div>
       </div>
     </section>
 
@@ -282,10 +297,10 @@ a:hover{text-decoration:underline}
   </main>
 
   <footer class="foot">
-    <p class="foot-note">결제 프로모션은 결제창 하단 ‘포인트 혜택’ 표시를 꼭 확인하세요. 완료 체크는 이 기기 브라우저에만 저장됩니다.</p>
+    <p class="foot-note" id="footNote">결제 프로모션은 결제창 하단 ‘포인트 혜택’ 표시를 꼭 확인하세요. 완료 체크는 이 기기 브라우저에만 저장됩니다.</p>
     <div class="foot-row">
       <span>매일 아침 자동 업데이트</span>
-      <a href="https://appchicken.co.kr/naverpay" target="_blank" rel="noopener">전체 모음 원본 열기</a>
+      <a id="footSource" href="https://appchicken.co.kr/naverpay" target="_blank" rel="noopener">전체 모음 원본 열기</a>
     </div>
   </footer>
 
@@ -329,9 +344,30 @@ a:hover{text-decoration:underline}
       ]
     };
 
-    function loadFeed() {
+    // 링크부(linksboo.com) — 틀만 준비. 매일 업데이트 때 clicks / promos를 DEFAULT_FEED와 같은 모양으로 채운다.
+    // id는 네이버페이와 겹치지 않게 "lb_"로 시작한다.
+    const LINKSBOO_FEED = {
+      updated_date: "",
+      clicks: [],
+      promos: []
+    };
+
+    const SERVICES = {
+      npay: {
+        feedKey: "npay_daily_feed", fallback: DEFAULT_FEED, name: "네이버페이",
+        source: "https://appchicken.co.kr/naverpay", promoLabel: "12월 결제 혜택",
+        footNote: "결제 프로모션은 결제창 하단 ‘포인트 혜택’ 표시를 꼭 확인하세요. 완료 체크는 이 기기 브라우저에만 저장됩니다."
+      },
+      linksboo: {
+        feedKey: "linksboo_daily_feed", fallback: LINKSBOO_FEED, name: "링크부",
+        source: "https://linksboo.com/", promoLabel: "진행 중 혜택",
+        footNote: "링크부에 올라온 적립 링크를 모아 보여 줍니다. 완료 체크는 이 기기 브라우저에만 저장됩니다."
+      }
+    };
+
+    function loadFeed(key, fallback) {
       try {
-        const raw = localStorage.getItem("npay_daily_feed");
+        const raw = localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.clicks) && Array.isArray(parsed.promos)) {
@@ -339,10 +375,12 @@ a:hover{text-decoration:underline}
           }
         }
       } catch (e) {}
-      return DEFAULT_FEED;
+      return fallback;
     }
 
-    const FEED = loadFeed();
+    const svcFromHash = () => location.hash === "#linksboo" ? "linksboo" : "npay";
+    let service = svcFromHash();
+    let FEED = loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
     let currentTab = sessionStorage.getItem("npay_tab") || "all";
     let hideDone = sessionStorage.getItem("npay_hide_done") === "1";
 
@@ -365,7 +403,16 @@ a:hover{text-decoration:underline}
           won += Number(item.reward || 0);
         }
       });
-      document.getElementById("dateBadge").textContent = FEED.updated_date + " 업데이트";
+      const svc = SERVICES[service];
+      document.getElementById("dateBadge").textContent = FEED.updated_date ? FEED.updated_date + " 업데이트" : "준비 중";
+      document.getElementById("statPromoLabel").textContent = svc.promoLabel;
+      document.getElementById("footNote").textContent = svc.footNote;
+      document.getElementById("footSource").href = svc.source;
+      document.querySelectorAll(".svc-tab").forEach(t => {
+        const on = t.getAttribute("data-svc") === service;
+        t.classList.toggle("active", on);
+        if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+      });
       document.getElementById("statDone").textContent = `${doneCount} / ${total}`;
       document.getElementById("statWon").textContent = won.toLocaleString();
       document.getElementById("statPromo").textContent = `${FEED.promos.length}건`;
@@ -417,6 +464,22 @@ a:hover{text-decoration:underline}
 
       const filterClicks = (list) => hideDone ? list.filter(x => !isDone(x.id)) : list;
 
+      const isEmpty = !FEED.clicks.length && !FEED.promos.length;
+      document.querySelector(".filterbar").hidden = isEmpty;
+      if (isEmpty) {
+        const svc = SERVICES[service];
+        root.innerHTML = `
+          <section class="sec">
+            <div class="soon">
+              <h3>${svc.name} 적립 링크를 준비하고 있어요.</h3>
+              <p>매일 아침 업데이트 때 이곳에 모아 둘게요. 그 전까지는 ${svc.name}에서 바로 확인하세요.</p>
+              <a class="btn-pill" href="${svc.source}" target="_blank" rel="noopener">${svc.name} 열기</a>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
       if (currentTab === "all" || currentTab === "new" || currentTab === "high") {
         let newItems = FEED.clicks.filter(x => x.category === "new");
         let ongoingItems = FEED.clicks.filter(x => x.category !== "new");
@@ -465,7 +528,7 @@ a:hover{text-decoration:underline}
             <h2>결제 프로모션. <span>결제 전에 확인하세요.</span></h2>
             <p class="sec-count">${FEED.promos.length}건</p>
             <div class="grid">
-              ${FEED.promos.map(renderPromoItem).join("")}
+              ${FEED.promos.length ? FEED.promos.map(renderPromoItem).join("") : `<div class="empty">진행 중인 프로모션이 없어요.</div>`}
             </div>
           </section>
         `;
@@ -510,6 +573,15 @@ a:hover{text-decoration:underline}
       hideDone = hideInput.checked;
       sessionStorage.setItem("npay_hide_done", hideDone ? "1" : "0");
       render();
+    });
+
+    window.addEventListener("hashchange", () => {
+      const next = svcFromHash();
+      if (next === service) return;
+      service = next;
+      FEED = loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
+      render();
+      window.scrollTo(0, 0);
     });
 
     render();
