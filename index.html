@@ -212,14 +212,14 @@ a{color:var(--accent)}
 .go-link:active{transform:scale(.95)}
 .item.done .go-link{background:var(--fill);color:var(--label-3)}
 
-/* 결제 프로모션 행 */
-.promo{padding:14px;min-width:0}
-.promo .line{justify-content:space-between;align-items:flex-start;flex-wrap:nowrap}
+/* 결제 프로모션 행 (칸 클래스는 pill의 .promo와 겹치지 않게 .pcard) */
+.pcard{padding:14px;min-width:0}
+.pcard .line{justify-content:space-between;align-items:flex-start;flex-wrap:nowrap}
 .promo-title{flex:1 1 auto;min-width:0;font-size:15px;font-weight:600;letter-spacing:-.015em;word-break:keep-all}
 .promo-desc{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--label-2);word-break:keep-all}
 .promo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .deadline{font-family:var(--font-num);font-size:12px;color:var(--label-3)}
-.promo.hot .deadline{color:var(--neg);font-weight:600}
+.pcard.hot .deadline{color:var(--neg);font-weight:600}
 .promo-link{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
 
 /* 빈 상태 */
@@ -251,8 +251,8 @@ a{color:var(--accent)}
   }
   .list.two-col > *{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow-card)}
   .list.two-col > * + *{border-top:0}
-  .toolbar{flex-wrap:nowrap}
-  .seg{flex:1 1 auto}
+  .toolbar{flex-wrap:nowrap;justify-content:space-between}
+  .seg{flex:0 1 480px;width:min(480px,100%)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
@@ -424,7 +424,7 @@ a{color:var(--accent)}
 
     function renderPromoItem(p) {
       return `
-        <article class="promo${p.hot ? " hot" : ""}">
+        <article class="pcard${p.hot ? " hot" : ""}">
           <div class="line">
             <h3 class="promo-title">${p.title}</h3>
             <span class="pill ${p.hot ? "hot" : "promo"}">${p.rewardText}</span>
