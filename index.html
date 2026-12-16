@@ -133,6 +133,8 @@ main { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 48px; max-width: 1600px; 
   .board.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "new on" "promo on"; grid-template-rows: auto 1fr; }
   .board.two .a-new { grid-area: new; } .board.two .a-on { grid-area: on; } .board.two .a-promo { grid-area: promo; }
   .board.two > .sec { min-width: 0; }
+  /* 패널파워: 좌담회 | 조사참여 두 칸 */
+  .board.duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 .day { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 6px 8px; }
 .day span { font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -160,6 +162,7 @@ ul.list > li:first-child { border-top: 0; }
 .pill { font-size: 11px; font-weight: 600; letter-spacing: -0.01em; padding: 2px 7px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pill.reward { background: var(--green-soft); color: var(--green-ink); }
 .pill.new { background: var(--accent-soft); color: var(--accent); }
+.pill.type { background: var(--fill); color: var(--muted); }
 .pill.promo { background: var(--orange-soft); color: var(--orange); }
 .pill.hot { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
 .go-link { flex: none; padding: 6px 14px; border-radius: 980px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; transition: opacity .15s, transform .1s; }
@@ -242,7 +245,8 @@ ul.list > li:first-child { border-top: 0; }
 @media (max-width: 760px) {
   .top { grid-template-columns: 1fr auto; row-gap: 10px; }
   .views { grid-column: 1 / -1; grid-row: 2; }
-  .views a { flex: 1; padding: 7px 0; }
+  .views { gap: 0; }
+  .views a { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: 13.5px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .metrics .metric:first-child { grid-column: 1 / -1; }
   .metric { padding: 14px 16px 16px; border-radius: 18px; }
@@ -275,6 +279,7 @@ ul.list > li:first-child { border-top: 0; }
       <a href="#npay" data-svc="npay" class="active">네이버페이</a>
       <a href="#linksboo" data-svc="linksboo">링크부</a>
       <a href="#survey" data-svc="survey">설문·부업</a>
+      <a href="#panelpower" data-svc="panelpower">패널파워</a>
     </nav>
     <div class="actions-top">
       <span class="updated" id="dateBadge"></span>
@@ -435,6 +440,762 @@ ul.list > li:first-child { border-top: 0; }
       }
     ];
 
+    // === PANELPOWER_FEED:BEGIN — tools/build-panelpower.py 가 갱신한다. 손으로 고치지 말 것 ===
+    const PANELPOWER_FEED = {
+      "updated_date": "2026-12-16",
+      "source": "https://panel.co.kr/",
+      "offline": [
+        {
+          "id": "7726",
+          "title": "하이엔드 일식당 관련 인터뷰",
+          "pay": 400000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7744",
+          "title": "공간 운영(행사/대관) 관련 업종 종사자 인터뷰",
+          "pay": 100000,
+          "range": true,
+          "isNew": false
+        },
+        {
+          "id": "7730",
+          "title": "생명보험 설계사 대상 인터뷰",
+          "pay": 100000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7745",
+          "title": "생명보험 설계사 온라인 인터뷰",
+          "pay": 100000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7749",
+          "title": "영업사원 대상 온라인 인터뷰",
+          "pay": 100000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7743",
+          "title": "웨딩/프라이빗 연회 관련 업종 종사자 인터뷰",
+          "pay": 100000,
+          "range": true,
+          "isNew": false
+        },
+        {
+          "id": "7741",
+          "title": "가상 아이돌 관련 온라인 인터뷰",
+          "pay": 80000,
+          "range": true,
+          "isNew": false
+        },
+        {
+          "id": "7747",
+          "title": "금융투자 관련 좌담회",
+          "pay": 80000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7733",
+          "title": "대상 웰라이프 이용자 대상 인터뷰",
+          "pay": 70000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7739",
+          "title": "전자책독서앱 관련 인터뷰",
+          "pay": 70000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7731",
+          "title": "최근 1년 이내 *상중심 무선 청소기* 혹은 *로봇청소기* 구매자 대상 좌담회",
+          "pay": 70000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7748",
+          "title": "최근 1년 이내 무선청소기 구입자 대상 좌담회",
+          "pay": 70000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7414",
+          "title": "운전면허증 보유자 대상 자동차 전시장 방문조사",
+          "pay": 60000,
+          "range": true,
+          "isNew": false
+        },
+        {
+          "id": "7728",
+          "title": "[만 15~49세 남여] 교통카드 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7736",
+          "title": "[만 19~49세 남여] 이즐(캐시비)교통카드 이용자 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7740",
+          "title": "[만 20~49세 여성] 프렌차이즈 빵 맛테스트 조사",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7735",
+          "title": "[전국] 기혼유자녀 대상 온라인 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7721",
+          "title": "[전국] 만 30~59세 남여 직장인 인터뷰",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7732",
+          "title": "[중고등학생] 교통카드 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7737",
+          "title": "[중고등학생] 이즐(캐시비) 교통카드 이용자 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7734",
+          "title": "중소/중견/스타트업 재직자 조사",
+          "pay": 50000,
+          "range": true,
+          "isNew": false
+        },
+        {
+          "id": "7729",
+          "title": "탈모 관련 좌담회",
+          "pay": 50000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7746",
+          "title": "숙취해소 제품 맛테스트",
+          "pay": 30000,
+          "range": false,
+          "isNew": false
+        },
+        {
+          "id": "6977",
+          "title": "전국 파파존스 피자 배달 조사",
+          "pay": 26000,
+          "range": true,
+          "isNew": false
+        }
+      ],
+      "online": [
+        {
+          "id": "156013",
+          "title": "패널 대상 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-16",
+          "isNew": true
+        },
+        {
+          "id": "156776",
+          "title": "인식 조사",
+          "payMax": 500,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-16",
+          "isNew": true
+        },
+        {
+          "id": "157080",
+          "title": "소비자 인식 조사 - 추가조사(1-4문항)",
+          "payMax": 100,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-16",
+          "isNew": true
+        },
+        {
+          "id": "156864",
+          "title": "인식 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-17",
+          "isNew": true
+        },
+        {
+          "id": "156975",
+          "title": "인식 조사",
+          "payMax": 300,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-17",
+          "isNew": true
+        },
+        {
+          "id": "157086",
+          "title": "인식 조사",
+          "payMax": 200,
+          "payMin": null,
+          "sta": "2026-12-16",
+          "end": "2026-12-17",
+          "isNew": true
+        },
+        {
+          "id": "157075",
+          "title": "인식 조사",
+          "payMax": 100,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-17",
+          "isNew": true
+        },
+        {
+          "id": "156979",
+          "title": "패널 대상 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-18",
+          "isNew": true
+        },
+        {
+          "id": "156934",
+          "title": "패널 대상 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-16",
+          "end": "2026-12-18",
+          "isNew": true
+        },
+        {
+          "id": "157100",
+          "title": "인식조사",
+          "payMax": 100,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-18",
+          "isNew": true
+        },
+        {
+          "id": "156957",
+          "title": "소비자 조사",
+          "payMax": 2200,
+          "payMin": null,
+          "sta": "2026-12-16",
+          "end": "2026-12-21",
+          "isNew": true
+        },
+        {
+          "id": "157066",
+          "title": "인식 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-21",
+          "isNew": true
+        },
+        {
+          "id": "157020",
+          "title": "국민 인식 조사",
+          "payMax": 500,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-21",
+          "isNew": true
+        },
+        {
+          "id": "157045",
+          "title": "조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-15",
+          "end": "2026-12-24",
+          "isNew": true
+        },
+        {
+          "id": "156901",
+          "title": "소비자 조사",
+          "payMax": 1600,
+          "payMin": null,
+          "sta": "2026-12-09",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156774",
+          "title": "패널 대상 조사",
+          "payMax": 700,
+          "payMin": 500,
+          "sta": "2026-12-10",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156822",
+          "title": "돈내기 게임 관련 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-08",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156808",
+          "title": "패널 대상 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156357",
+          "title": "국민 인식 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156823",
+          "title": "패널 대상 조사",
+          "payMax": 400,
+          "payMin": 300,
+          "sta": "2026-12-10",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156999",
+          "title": "패널 대상 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "157010",
+          "title": "인식 조사",
+          "payMax": 200,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156890",
+          "title": "소비자 조사",
+          "payMax": 200,
+          "payMin": null,
+          "sta": "2026-12-09",
+          "end": "2026-12-16",
+          "isNew": false
+        },
+        {
+          "id": "156985",
+          "title": "소비자 조사",
+          "payMax": 3600,
+          "payMin": 2300,
+          "sta": "2026-12-11",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156767",
+          "title": "소비자 조사",
+          "payMax": 1300,
+          "payMin": 1100,
+          "sta": "2026-12-07",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156858",
+          "title": "소비자 관련 조사",
+          "payMax": 1000,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156794",
+          "title": "패널 대상 조사",
+          "payMax": 1000,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156104",
+          "title": "소비자 조사",
+          "payMax": 700,
+          "payMin": null,
+          "sta": "2026-11-20",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156752",
+          "title": "소비자 인식 조사",
+          "payMax": 600,
+          "payMin": 250,
+          "sta": "2026-12-14",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "157008",
+          "title": "인식조사",
+          "payMax": 500,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156977",
+          "title": "조사",
+          "payMax": 500,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156970",
+          "title": "인식조사",
+          "payMax": 500,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156994",
+          "title": "2026년 청년문화예술패스 관련 청년 대상 인식수요 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156651",
+          "title": "인식 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-07",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "155283",
+          "title": "국민 인식 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-17",
+          "isNew": false
+        },
+        {
+          "id": "156067",
+          "title": "국민 인식 조사",
+          "payMax": 1300,
+          "payMin": 300,
+          "sta": "2026-11-30",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156904",
+          "title": "패널 대상 조사",
+          "payMax": 1100,
+          "payMin": 200,
+          "sta": "2026-12-14",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156220",
+          "title": "인식 조사",
+          "payMax": 1100,
+          "payMin": null,
+          "sta": "2026-12-03",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156876",
+          "title": "소비자 조사",
+          "payMax": 800,
+          "payMin": 600,
+          "sta": "2026-12-14",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156856",
+          "title": "소비자 조사",
+          "payMax": 700,
+          "payMin": null,
+          "sta": "2026-12-10",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "157038",
+          "title": "소비자 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156966",
+          "title": "인식 조사",
+          "payMax": 300,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "156938",
+          "title": "인식 조사",
+          "payMax": 100,
+          "payMin": null,
+          "sta": "2026-12-09",
+          "end": "2026-12-18",
+          "isNew": false
+        },
+        {
+          "id": "157009",
+          "title": "소비자 조사",
+          "payMax": 1000,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-20",
+          "isNew": false
+        },
+        {
+          "id": "156896",
+          "title": "소비자 조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-09",
+          "end": "2026-12-20",
+          "isNew": false
+        },
+        {
+          "id": "156991",
+          "title": "인식조사",
+          "payMax": 400,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-20",
+          "isNew": false
+        },
+        {
+          "id": "156992",
+          "title": "인식조사",
+          "payMax": 300,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2026-12-20",
+          "isNew": false
+        },
+        {
+          "id": "156936",
+          "title": "인식조사",
+          "payMax": 200,
+          "payMin": null,
+          "sta": "2026-12-09",
+          "end": "2026-12-20",
+          "isNew": false
+        },
+        {
+          "id": "155921",
+          "title": "국민 인식 조사",
+          "payMax": 1800,
+          "payMin": null,
+          "sta": "2026-12-07",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "155592",
+          "title": "국민 인식 조사",
+          "payMax": 1500,
+          "payMin": null,
+          "sta": "2026-11-25",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "155938",
+          "title": "패널 대상 조사",
+          "payMax": 900,
+          "payMin": null,
+          "sta": "2026-12-01",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "156889",
+          "title": "소비자 조사",
+          "payMax": 850,
+          "payMin": 200,
+          "sta": "2026-12-11",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "157059",
+          "title": "인식조사",
+          "payMax": 700,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "156672",
+          "title": "소비자 조사",
+          "payMax": 700,
+          "payMin": null,
+          "sta": "2026-12-03",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "156673",
+          "title": "소비자 조사",
+          "payMax": 600,
+          "payMin": null,
+          "sta": "2026-12-03",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "157055",
+          "title": "인식조사",
+          "payMax": 300,
+          "payMin": null,
+          "sta": "2026-12-14",
+          "end": "2026-12-21",
+          "isNew": false
+        },
+        {
+          "id": "156416",
+          "title": "패널 대상 조사",
+          "payMax": 900,
+          "payMin": null,
+          "sta": "2026-12-04",
+          "end": "2026-12-24",
+          "isNew": false
+        },
+        {
+          "id": "151581",
+          "title": "소비자 조사",
+          "payMax": 1500,
+          "payMin": null,
+          "sta": "2026-08-05",
+          "end": "2026-12-31",
+          "isNew": false
+        },
+        {
+          "id": "145291",
+          "title": "패널 기초 조사(80764, 108812 동일)",
+          "payMax": 1200,
+          "payMin": null,
+          "sta": "2026-01-01",
+          "end": "2026-12-31",
+          "isNew": false
+        },
+        {
+          "id": "145290",
+          "title": "108812번 패널 기초 조사",
+          "payMax": 1000,
+          "payMin": null,
+          "sta": "2026-01-01",
+          "end": "2026-12-31",
+          "isNew": false
+        },
+        {
+          "id": "152429",
+          "title": "소비자 조사",
+          "payMax": 100,
+          "payMin": null,
+          "sta": "2026-08-27",
+          "end": "2026-12-31",
+          "isNew": false
+        },
+        {
+          "id": "156503",
+          "title": "광고 효과 조사",
+          "payMax": 1000,
+          "payMin": null,
+          "sta": "2026-12-11",
+          "end": "2027-01-17",
+          "isNew": false
+        },
+        {
+          "id": "116034",
+          "title": "엠브레인",
+          "payMax": 122,
+          "payMin": null,
+          "sta": "2023-03-02",
+          "end": "2029-01-26",
+          "isNew": false
+        },
+        {
+          "id": "126864",
+          "title": "인식 조사",
+          "payMax": 300,
+          "payMin": null,
+          "sta": "2024-03-22",
+          "end": "2030-08-02",
+          "isNew": false
+        }
+      ],
+      "dropped": 10
+    };
+    // === PANELPOWER_FEED:END
+
     const SERVICES = {
       npay: {
         feedKey: "npay_daily_feed", fallback: DEFAULT_FEED, name: "네이버페이",
@@ -466,6 +1227,17 @@ ul.list > li:first-child { border-top: 0; }
       survey: {
         name: "설문·부업", tabs: [],
         footNote: "설문·부업 사이트는 로그인 후 이용하는 개인화 서비스예요. 출금 조건은 각 사이트 정책에 따라 바뀔 수 있으니 출금 전에 한 번 더 확인하세요. 오늘 확인 체크는 날짜가 바뀌면 새로 시작되고, My Dashboard에 연결된 기기끼리 맞춰집니다."
+      },
+      panelpower: {
+        name: "패널파워", feedKey: null, fallback: null,
+        source: "https://panel.co.kr/",
+        tabs: [
+          { key: "all", label: "전체" },
+          { key: "off", label: "좌담회" },
+          { key: "on", label: "조사참여" },
+          { key: "new", label: "NEW만 보기" }
+        ],
+        footNote: "엠브레인 패널파워 공개 목록이에요. 참여는 panel.co.kr에서 로그인한 뒤 진행되고, 좌담회는 마감일이 따로 공개되지 않아요. 확인 체크는 My Dashboard에 연결된 기기끼리 맞춰집니다."
       }
     };
 
@@ -488,8 +1260,10 @@ ul.list > li:first-child { border-top: 0; }
       return tabKeys(svc).includes(saved) ? saved : "all";
     };
 
+    // 설문·부업과 패널파워는 저장소 피드 없이 index.html에 실린 정적 데이터를 쓴다
+    const NO_FEED = s => s === "survey" || s === "panelpower";
     let service = svcFromHash();
-    let FEED = service === "survey" ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
+    let FEED = NO_FEED(service) ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
     let currentTab = service === "survey" ? "all" : savedTab(service);
     let hideDone = sessionStorage.getItem("npay_hide_done") === "1";
 
@@ -744,6 +1518,10 @@ ul.list > li:first-child { border-top: 0; }
         renderSurvey();
         return;
       }
+      if (service === "panelpower") {
+        renderPanelpower();
+        return;
+      }
       if (service === "linksboo") {
         renderLinksboo();
         return;
@@ -810,6 +1588,115 @@ ul.list > li:first-child { border-top: 0; }
         <div class="limit"><p><b>로그인 기반 개인화 서비스 ${SURVEY_ITEMS.length}곳</b> · 체크 원을 누르거나 사이트를 열면 오늘 확인으로 남아요</p><span>오늘 ${doneCount} / ${SURVEY_ITEMS.length}</span></div>
         <div class="survey-grid">${SURVEY_ITEMS.map(it => renderSurveyCard(it, today)).join("")}</div>`;
       root.querySelectorAll(".scard").forEach(el => {
+        const id = el.getAttribute("data-id");
+        el.querySelector(".check-btn").addEventListener("click", () => {
+          setStatus(id, isDone(id) ? "" : "done");
+          render();
+        });
+        el.querySelector(".go-link").addEventListener("click", () => {
+          if (!isDone(id)) { setStatus(id, "done"); setTimeout(render, 180); }
+        });
+      });
+    }
+
+    /* 패널파워: 엠브레인 공개 목록(좌담회·조사참여). 데이터는 tools/build-panelpower.py 가 PANELPOWER_FEED 를 다시 채운다. */
+    const ppKey = id => "pp_" + id;
+    const ppWon = n => Number(n || 0).toLocaleString("ko-KR");
+    const ppEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const ppOffPay = it => (it.range ? `${ppWon(it.pay)}원~` : `${ppWon(it.pay)}원`);
+    const ppOnPay = it => (it.payMin != null ? `${ppWon(it.payMin)}원~${ppWon(it.payMax)}원` : `${ppWon(it.payMax)}원`);
+    const ppDate = s => (s ? s.slice(5).replace("-", "/") : "");
+
+    function ppItem(it, kind) {
+      const id = ppKey(it.id);
+      const done = isDone(id);
+      const mark = done ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인";
+      const meta = kind === "off"
+        ? `좌담회 #${it.id}`
+        : `조사 #${it.id} · ${ppDate(it.sta)}~${ppDate(it.end)}`;
+      return `
+        <li class="item${done ? " done" : ""}" data-id="${id}">
+          <button class="check-btn" type="button" aria-label="${mark}" title="${mark}" aria-pressed="${done}">${CHECK_OK}</button>
+          <div class="body">
+            <div class="line">
+              <span class="name">${ppEsc(it.title)}</span>
+              ${it.isNew ? `<span class="pill new">NEW</span>` : ""}
+              <span class="pill type">${kind === "off" ? "좌담회" : "조사참여"}</span>
+              ${kind === "on" && it.end === todayStr() ? `<span class="pill hot">오늘 마감</span>` : ""}
+              <span class="pill reward">${kind === "off" ? ppOffPay(it) : ppOnPay(it)}</span>
+            </div>
+            <p class="note">${meta}</p>
+          </div>
+          <a class="go-link" href="https://panel.co.kr/" target="_blank" rel="noopener noreferrer">참여</a>
+        </li>`;
+    }
+
+    function renderPanelpower() {
+      syncNav();
+      const feed = PANELPOWER_FEED || { offline: [], online: [] };
+      const off = feed.offline || [], on = feed.online || [];
+      const root = document.getElementById("content");
+      const today = todayStr();
+      const doneCount = [...off, ...on].filter(it => isDone(ppKey(it.id))).length;
+      const newCount = [...off, ...on].filter(it => it.isNew).length;
+      const total = off.length + on.length;
+
+      document.getElementById("statWonLabel").textContent = "오늘 확인한 조사";
+      document.getElementById("statWon").textContent = String(doneCount);
+      document.getElementById("statUnit").textContent = `/ ${total}`;
+      document.getElementById("progBar").style.width = (total ? doneCount / total * 100 : 0).toFixed(1) + "%";
+      document.getElementById("statDoneLabel").textContent = "좌담회 모집";
+      document.getElementById("statDone").textContent = `${off.length}건`;
+      document.getElementById("statFail").textContent = "";
+      document.getElementById("statPromoLabel").textContent = "신규(NEW)";
+      document.getElementById("statPromo").textContent = `${newCount}건`;
+      document.getElementById("dateBadge").textContent = feed.updated_date ? feed.updated_date + " 업데이트" : "준비 중";
+      document.getElementById("footNote").textContent = SERVICES.panelpower.footNote;
+      document.getElementById("footLead").textContent = feed.dropped ? `테스트·0원 조사 ${feed.dropped}건은 목록에서 뺐어요` : "엠브레인 공개 목록 기준";
+      const footSource = document.getElementById("footSource");
+      footSource.hidden = false;
+      footSource.textContent = "패널파워에서 참여";
+      footSource.href = "https://panel.co.kr/";
+
+      const filterbar = document.querySelector(".filterbar");
+      const hint = document.getElementById("hint");
+      if (!total) {
+        filterbar.hidden = true;
+        hint.hidden = true;
+        root.innerHTML = `
+          <section class="soon">
+            <h3>패널파워 목록을 준비하고 있어요.</h3>
+            <p>매일 아침 업데이트 때 좌담회·조사참여 목록을 이곳에 채울게요. 그 전까지는 패널파워에서 바로 확인하세요.</p>
+            <a class="btn-primary" href="${SERVICES.panelpower.source}" target="_blank" rel="noopener">패널파워 열기</a>
+          </section>`;
+        return;
+      }
+      filterbar.hidden = false;
+      hint.hidden = false;
+      hint.textContent = "체크 원을 누르면 확인 표시가 되고, ‘참여’를 누른 항목도 자동으로 확인 처리돼요.";
+
+      const onlyNew = currentTab === "new";
+      const showOff = currentTab === "all" || currentTab === "off" || onlyNew;
+      const showOn = currentTab === "all" || currentTab === "on" || onlyNew;
+      const pick = list => list.filter(x => (!onlyNew || x.isNew) && (!hideDone || !isHandled(ppKey(x.id))));
+      const parts = [];
+      if (showOff) {
+        const v = pick(off);
+        const empty = onlyNew ? "이번 업데이트에 새로 올라온 좌담회는 없어요."
+          : hideDone ? "모집 중인 좌담회를 모두 확인했어요!" : "지금은 모집 중인 좌담회가 없어요.";
+        parts.push(block("좌담회 참여", v.length, v.map(it => ppItem(it, "off")).join(""), empty));
+      }
+      if (showOn) {
+        const v = pick(on);
+        const empty = onlyNew ? "이번 업데이트에 새로 올라온 조사는 없어요."
+          : hideDone ? "참여할 수 있는 조사를 모두 확인했어요!" : "지금은 참여할 수 있는 조사가 없어요.";
+        parts.push(block("조사참여", v.length, v.map(it => ppItem(it, "on")).join(""), empty));
+      }
+
+      root.innerHTML = `
+        <div class="limit"><p><b>진행 중 ${off.length + on.length}건</b> · 좌담회 ${off.length} · 조사참여 ${on.length}</p><span>${feed.updated_date || ""} 기준</span></div>
+        <div class="board${parts.length === 2 && currentTab === "all" ? " duo" : ""}">${parts.join("")}</div>`;
+      root.querySelectorAll(".item").forEach(el => {
         const id = el.getAttribute("data-id");
         el.querySelector(".check-btn").addEventListener("click", () => {
           setStatus(id, isDone(id) ? "" : "done");
@@ -895,7 +1782,7 @@ ul.list > li:first-child { border-top: 0; }
       const next = svcFromHash();
       if (next === service) return;
       service = next;
-      FEED = service === "survey" ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
+      FEED = NO_FEED(service) ? null : loadFeed(SERVICES[service].feedKey, SERVICES[service].fallback);
       currentTab = service === "survey" ? "all" : savedTab(service);
       buildTabs();
       render();
