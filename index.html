@@ -751,15 +751,6 @@ ul.list > li:first-child { border-top: 0; }
           "isNew": false
         },
         {
-          "id": "156774",
-          "title": "패널 대상 조사",
-          "payMax": 700,
-          "payMin": 500,
-          "sta": "2026-12-10",
-          "end": "2026-12-16",
-          "isNew": false
-        },
-        {
           "id": "156822",
           "title": "돈내기 게임 관련 조사",
           "payMax": 600,
@@ -1172,27 +1163,9 @@ ul.list > li:first-child { border-top: 0; }
           "sta": "2026-12-11",
           "end": "2027-01-17",
           "isNew": false
-        },
-        {
-          "id": "116034",
-          "title": "엠브레인",
-          "payMax": 122,
-          "payMin": null,
-          "sta": "2023-03-02",
-          "end": "2029-01-26",
-          "isNew": false
-        },
-        {
-          "id": "126864",
-          "title": "인식 조사",
-          "payMax": 300,
-          "payMin": null,
-          "sta": "2024-03-22",
-          "end": "2030-08-02",
-          "isNew": false
         }
       ],
-      "dropped": 10
+      "dropped": 12
     };
     // === PANELPOWER_FEED:END
 
@@ -1606,6 +1579,12 @@ ul.list > li:first-child { border-top: 0; }
     const ppOffPay = it => (it.range ? `${ppWon(it.pay)}원~` : `${ppWon(it.pay)}원`);
     const ppOnPay = it => (it.payMin != null ? `${ppWon(it.payMin)}원~${ppWon(it.payMax)}원` : `${ppWon(it.payMax)}원`);
     const ppDate = s => (s ? s.slice(5).replace("-", "/") : "");
+    // 해가 다르면 연도를 붙인다 (2026-12-11~2027-01-17 → 12/11~2027/01/17)
+    const ppPeriod = it => {
+      if (!it.sta || !it.end) return "";
+      const sameYear = it.sta.slice(0, 4) === it.end.slice(0, 4);
+      return sameYear ? `${ppDate(it.sta)}~${ppDate(it.end)}` : `${it.sta}~${it.end}`;
+    };
 
     function ppItem(it, kind) {
       const id = ppKey(it.id);
@@ -1613,7 +1592,7 @@ ul.list > li:first-child { border-top: 0; }
       const mark = done ? "확인함 · 누르면 해제" : "안 함 · 누르면 확인";
       const meta = kind === "off"
         ? `좌담회 #${it.id}`
-        : `조사 #${it.id} · ${ppDate(it.sta)}~${ppDate(it.end)}`;
+        : `조사 #${it.id} · ${ppPeriod(it)}`;
       return `
         <li class="item${done ? " done" : ""}" data-id="${id}">
           <button class="check-btn" type="button" aria-label="${mark}" title="${mark}" aria-pressed="${done}">${CHECK_OK}</button>

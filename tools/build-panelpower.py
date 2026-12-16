@@ -138,6 +138,9 @@ def main():
         if end and end < today.isoformat():
             dropped.append(sid)          # 이미 끝난 조사
             continue
+        if end and end > (today + datetime.timedelta(days=730)).isoformat():
+            dropped.append(sid)          # 마감이 2년 넘게 남은 내부 테스트 조사
+            continue
         pay_max = int(it.get("srvPay") or 0)
         pay_min = it.get("srvPaySta")
         pay_min = int(pay_min) if pay_min not in (None, "") else None
