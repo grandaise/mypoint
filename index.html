@@ -129,8 +129,10 @@ main { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 48px; max-width: 1600px; 
 /* 목록 */
 .board { display: grid; gap: 4px 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 1100px) {
-  .board.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .board.two .col { min-width: 0; }
+  /* 넓은 화면: 왼쪽 = 오늘 신규 + 결제 프로모션, 오른쪽 = 진행 중 15원 클릭 적립 */
+  .board.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "new on" "promo on"; grid-template-rows: auto 1fr; }
+  .board.two .a-new { grid-area: new; } .board.two .a-on { grid-area: on; } .board.two .a-promo { grid-area: promo; }
+  .board.two > .sec { min-width: 0; }
 }
 .day { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 6px 8px; }
 .day span { font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -407,8 +409,8 @@ ul.list > li:first-child { border-top: 0; }
         </li>`;
     }
 
-    const block = (title, count, items, emptyText) => `
-      <section class="sec">
+    const block = (title, count, items, emptyText, area = "") => `
+      <section class="sec${area ? " " + area : ""}">
         <div class="day">${title}<span>${count}건</span></div>
         <ul class="list">${items || `<li class="empty">${emptyText}</li>`}</ul>
       </section>`;
@@ -430,31 +432,30 @@ ul.list > li:first-child { border-top: 0; }
       }
 
       const visible = list => hideDone ? list.filter(x => !isDone(x.id)) : list;
-      const left = [], right = [];
+      const parts = [];
 
       if (currentTab !== "promo") {
         let newItems = FEED.clicks.filter(x => x.category === "new");
         let ongoingItems = FEED.clicks.filter(x => x.category !== "new");
         if (currentTab === "high") {
           const merged = visible([...newItems, ...ongoingItems].filter(x => x.reward >= 15));
-          left.push(block("15원 이상 클릭 적립", merged.length, merged.map(renderClickItem).join(""), "표시할 항목이 없어요."));
+          parts.push(block("15원 이상 클릭 적립", merged.length, merged.map(renderClickItem).join(""), "표시할 항목이 없어요."));
         } else {
           const vNew = visible(newItems);
-          if (newItems.length) left.push(block("오늘 새로 뜬 링크", vNew.length, vNew.map(renderClickItem).join(""), "오늘 신규 링크를 모두 완료했어요!"));
+          if (newItems.length) parts.push(block("오늘 새로 뜬 링크", vNew.length, vNew.map(renderClickItem).join(""), "오늘 신규 링크를 모두 완료했어요!", "a-new"));
           if (currentTab === "all" && ongoingItems.length) {
             const vOn = visible(ongoingItems);
-            left.push(block("진행 중 15원 클릭 적립", vOn.length, vOn.map(renderClickItem).join(""), "진행 중 링크를 모두 완료했어요!"));
+            parts.push(block("진행 중 15원 클릭 적립", vOn.length, vOn.map(renderClickItem).join(""), "진행 중 링크를 모두 완료했어요!", "a-on"));
           }
         }
       }
       if (currentTab === "all" || currentTab === "promo") {
-        const target = currentTab === "all" ? right : left;
-        target.push(block("진행 중 결제 프로모션", FEED.promos.length, FEED.promos.map(renderPromoItem).join(""), "진행 중인 프로모션이 없어요."));
+        parts.push(block("진행 중 결제 프로모션", FEED.promos.length, FEED.promos.map(renderPromoItem).join(""), "진행 중인 프로모션이 없어요.", "a-promo"));
       }
 
-      root.innerHTML = right.length
-        ? `<div class="board two"><div class="col">${left.join("")}</div><div class="col">${right.join("")}</div></div>`
-        : `<div class="board">${left.join("")}</div>`;
+      // 전체 탭이고 세 묶음이 다 있을 때만 두 칸 배치. 좁은 화면은 오늘 신규 → 진행 중 15원 → 결제 프로모션 순서
+      const two = currentTab === "all" && parts.length === 3;
+      root.innerHTML = `<div class="board${two ? " two" : ""}">${parts.join("")}</div>`;
 
       root.querySelectorAll(".item").forEach(el => {
         const id = el.getAttribute("data-id");
