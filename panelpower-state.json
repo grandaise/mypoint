@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "first_collect": true,
+ "updated": "2026-12-17",
+ "first_collect": false,
  "offline": [
   "7726",
   "7744",
@@ -90,46 +90,22 @@
   "152429",
   "156503"
  ],
- "dropped": [
-  "156693",
-  "150066",
-  "149767",
-  "142361",
-  "85670",
-  "135324",
-  "126861",
-  "116034",
-  "113879",
-  "126864",
-  "115157",
-  "52943"
- ],
+ "dropped": [],
  "new": {
   "offline": [],
-  "online": [
-   "156013",
-   "156776",
-   "157080",
-   "156864",
-   "156975",
-   "157086",
-   "157075",
-   "156979",
-   "156934",
-   "157100",
-   "156957",
-   "157066",
-   "157020",
-   "157045"
-  ]
+  "online": []
  },
  "counts": {
   "offline": 24,
   "online": 61,
-  "new": 14
+  "new": 0
  },
  "raw_total": {
   "offline": 24,
-  "online": 73
+  "online": 61
+ },
+ "api": {
+  "offline_error": null,
+  "online_error": "요청 실패 https://panel.co.kr/api/main/survey-online/public-list?page=1&size=100&webAppGb=web (HTTP Error 500: 500)"
  }
 }

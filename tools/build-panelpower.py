@@ -13,6 +13,8 @@
   3. panelpower-state.json 과 비교해 이번에 새로 올라온 번호에 isNew 를 붙인다.
      - 상태 파일이 없으면(첫 수집) 조사참여는 srvStaDt 가 오늘/어제인 것을 NEW 로 본다. 좌담회 API에는 날짜가 없어 첫 수집은 모두 false.
   4. 테스트·0원 항목은 목록에서 뺀다(App 화면에도 쓰이지 않는 내부 조사).
+  5. API 하나가 막히면(오늘 조사참여 API가 500을 돌려주는 날 등) 그 목록은
+     index.html에 이미 쓰여 있는 직전 내용을 그대로 두고 경고만 남긴다.
 """
 import datetime
 import json
@@ -93,11 +95,41 @@ def day(value):
     return str(value or "")[:10]
 
 
+def read_feed(path):
+    """index.html 에 쓰여 있는 지금의 PANELPOWER_FEED 를 읽는다(API가 막혔을 때 그대로 이어 쓰기 위해)."""
+    try:
+        html = open(path, encoding="utf-8").read()
+    except OSError:
+        return {}
+    key = "const PANELPOWER_FEED = "
+    start = html.find(key)
+    stop = html.find(END, start + 1) if start >= 0 else -1
+    if start < 0 or stop < 0:
+        return {}
+    seg = html[start + len(key):stop].strip()
+    seg = seg.rstrip().rstrip(";").rstrip()
+    try:
+        return json.loads(seg)
+    except ValueError:
+        return {}
+
+
 def main():
     dry = "--dry-run" in sys.argv
     today = datetime.datetime.now(KST).date()
-    offline_raw, offline_total = collect(OFFLINE_API)
-    online_raw, online_total = collect(ONLINE_API)
+    offline_raw, offline_total, offline_err = [], 0, None
+    try:
+        offline_raw, offline_total = collect(OFFLINE_API)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001
+        offline_err = exc
+    online_raw, online_total, online_err = [], 0, None
+    try:
+        online_raw, online_total = collect(ONLINE_API)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001
+        online_err = exc
+    if offline_err and online_err:
+        raise SystemExit("좌담회·조사참여 API를 모두 부르지 못했습니다 (%s / %s)" % (offline_err, online_err))
+    prev_feed = read_feed(INDEX)
 
     prev = {}
     if os.path.exists(STATE):
@@ -124,6 +156,11 @@ def main():
         if is_new:
             new_off.append(srv_no)
     offline.sort(key=lambda x: (-x["pay"], x["title"]))
+    if offline_err:
+        # 못 받았으면 지금 화면에 쓰던 좌담회 목록을 그대로 쓴다
+        offline = [dict(it, isNew=False) for it in (prev_feed.get("offline") or [])]
+        offline_total = len(offline)
+        print("좌담회: 목록을 받지 못했습니다 (%s) → 직전 목록 %d건 유지" % (offline_err, len(offline)))
 
     online, new_on, dropped = [], [], []
     for it in online_raw:
@@ -162,6 +199,11 @@ def main():
         if is_new:
             new_on.append(sid)
     online.sort(key=lambda x: (not x["isNew"], x["end"], -x["payMax"]))
+    if online_err:
+        # 못 받았으면 지금 화면에 쓰던 조사참여 목록을 그대로 쓴다
+        online = [dict(it, isNew=False) for it in (prev_feed.get("online") or [])]
+        online_total = len(online)
+        print("조사참여: 목록을 받지 못했습니다 (%s) → 직전 목록 %d건 유지" % (online_err, len(online)))
 
     feed = {
         "updated_date": today.isoformat(),
@@ -180,6 +222,8 @@ def main():
         "counts": {"offline": len(offline), "online": len(online),
                    "new": len(new_off) + len(new_on)},
         "raw_total": {"offline": offline_total, "online": online_total},
+        "api": {"offline_error": str(offline_err) if offline_err else None,
+                "online_error": str(online_err) if online_err else None},
     }
 
     print("좌담회 %d건 (API %s건) · 조사참여 %d건 (API %s건, 뺀 항목 %d) · NEW %d건 · 첫 수집=%s"

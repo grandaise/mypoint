@@ -339,105 +339,777 @@ ul.list > li:first-child { border-top: 0; }
 
 <script>
     const DEFAULT_FEED = {
-      updated_date: "2026-12-16",
-      clicks: [
-        { id: "c_261216_gmarket", title: "지마켓 꼭 멤버십", reward: 15, category: "new", note: "오늘 신규 · 클릭 후 3초 머물기", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121603_2612_1535" },
-        { id: "c_261216_nesp1", title: "네스프레소 ①", reward: 10, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261216_1612" },
-        { id: "c_261216_nesp2", title: "네스프레소 ②", reward: 10, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261216_1677" },
-        { id: "c_261216_scroll", title: "결제홈 15초 스크롤", reward: 10, category: "new", note: "오늘 신규 · 월 5회까지 적립", url: "https://new-m.pay.naver.com/historybenefit/home" },
-        { id: "c_261216_benefit", title: "Npay 혜택 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261216" },
-        { id: "c_261216_moneycard", title: "Npay 머니카드 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_moneycard_261216" },
-        { id: "c_261216_loan", title: "Npay 주택담보대출 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_loan_house_261216" },
-        { id: "c_261216_pet", title: "마이펫 키우기", reward: 0, category: "new", note: "오늘 신규 · 랜덤 적립", url: "https://new-m.pay.naver.com/public/sharing/paypet" },
-
-        { id: "c_15_1113", title: "클릭 적립 캠페인 #1", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121401_2612_1113" },
-        { id: "c_15_1133", title: "클릭 적립 캠페인 #2", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121402_2612_1133" },
-        { id: "c_15_1715", title: "클릭 적립 캠페인 #3", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121404_2612_1715" },
-        { id: "c_15_1053", title: "클릭 적립 캠페인 #4", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121201_2612_03_1053" },
-        { id: "c_15_1543", title: "클릭 적립 캠페인 #5", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121001_2612_1543" },
-        { id: "c_15_1218", title: "클릭 적립 캠페인 #6", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121104_2612_1218" },
-        { id: "c_15_1034a", title: "클릭 적립 캠페인 #7", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121002_2612_1034" },
-        { id: "c_15_1034b", title: "클릭 적립 캠페인 #8", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121003_2612_1034" },
-        { id: "c_15_1726", title: "클릭 적립 캠페인 #9", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121004_2612_1726" },
-        { id: "c_15_1037", title: "클릭 적립 캠페인 #10", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121005_2612_1037" },
-        { id: "c_15_1038", title: "클릭 적립 캠페인 #11", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121006_2612_1038" },
-        { id: "c_15_1435", title: "클릭 적립 캠페인 #12", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121007_2612_1435" },
-        { id: "c_15_1721", title: "클릭 적립 캠페인 #13", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121008_2612_1721" },
-        { id: "c_15_1715b", title: "클릭 적립 캠페인 #14", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121009_2612_1715" },
-        { id: "c_15_1124", title: "클릭 적립 캠페인 #15", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121010_2612_1124" }
+      "updated_date": "2026-12-17",
+      "clicks": [
+        {
+          "id": "c_261217_npay3",
+          "title": "Npay 홈 3원",
+          "reward": 3,
+          "category": "new",
+          "note": "오늘 신규 · 화면 중앙 적립 버튼 클릭",
+          "url": "https://home.pay.naver.com/?from=main_pay_icon"
+        },
+        {
+          "id": "c_261217_live13",
+          "title": "쇼핑라이브 미리보기",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규 · 13건 각각 1원",
+          "url": "https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074"
+        },
+        {
+          "id": "c_261217_quick",
+          "title": "빠른 적립 랜덤 뽑기",
+          "reward": 0,
+          "category": "new",
+          "note": "오늘 신규 · 3~6회 참여",
+          "url": "https://point.pay.naver.com/main?category=quickreward"
+        },
+        {
+          "id": "c_261217_pet",
+          "title": "마이펫 키우기",
+          "reward": 0,
+          "category": "new",
+          "note": "오늘 신규 · 랜덤 적립",
+          "url": "https://new-m.pay.naver.com/public/sharing/paypet"
+        },
+        {
+          "id": "c_261217_scroll",
+          "title": "결제홈 15초 스크롤",
+          "reward": 10,
+          "category": "new",
+          "note": "오늘 신규 · 계정당 월 5회",
+          "url": "https://new-m.pay.naver.com/historybenefit/home"
+        },
+        {
+          "id": "c_261217_pola10",
+          "title": "폴라로이드 10원",
+          "reward": 10,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261217_1555"
+        },
+        {
+          "id": "c_261217_pola4",
+          "title": "폴라로이드 4원",
+          "reward": 4,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261217_1333"
+        },
+        {
+          "id": "c_261217_pola3a",
+          "title": "폴라로이드 3원 ①",
+          "reward": 3,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261217_1422"
+        },
+        {
+          "id": "c_261217_pola3b",
+          "title": "폴라로이드 3원 ②",
+          "reward": 3,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261217_1501"
+        },
+        {
+          "id": "c_261217_bud",
+          "title": "네이버 버드 5원",
+          "reward": 5,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121602_2612_1217"
+        },
+        {
+          "id": "c_261217_benefit",
+          "title": "Npay 혜택 1원",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261217"
+        },
+        {
+          "id": "c_261217_loan",
+          "title": "Npay 대출 1원",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_loan_261217"
+        },
+        {
+          "id": "c_261217_japan",
+          "title": "Npay 해외QR결제 일본 1원",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_global_japan_261217"
+        },
+        {
+          "id": "c_15_1535",
+          "title": "지마켓 꼭 멤버십",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121603_2612_1535"
+        },
+        {
+          "id": "c_15_1113",
+          "title": "DB손해보험",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121401_2612_1113"
+        },
+        {
+          "id": "c_15_1133",
+          "title": "카누",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121402_2612_1133"
+        },
+        {
+          "id": "c_15_1715",
+          "title": "삼성증권",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121404_2612_1715"
+        },
+        {
+          "id": "c_15_1053",
+          "title": "KB손해보험",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121201_2612_03_1053"
+        },
+        {
+          "id": "c_15_1543",
+          "title": "HIGHEND 홀리데이",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121001_2612_1543"
+        },
+        {
+          "id": "c_15_1218",
+          "title": "삼성화재",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121104_2612_1218"
+        },
+        {
+          "id": "c_15_1034a",
+          "title": "뉴트리원",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121002_2612_1034"
+        },
+        {
+          "id": "c_15_1034b",
+          "title": "덴프스",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121003_2612_1034"
+        },
+        {
+          "id": "c_15_1726",
+          "title": "센트룸",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121004_2612_1726"
+        },
+        {
+          "id": "c_15_1037",
+          "title": "드시모네",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121005_2612_1037"
+        },
+        {
+          "id": "c_15_1038",
+          "title": "지누스",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121006_2612_1038"
+        },
+        {
+          "id": "c_15_1435",
+          "title": "CJ제일제당",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121007_2612_1435"
+        },
+        {
+          "id": "c_15_1721",
+          "title": "리드볼트",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121008_2612_1721"
+        },
+        {
+          "id": "c_15_1715b",
+          "title": "정관장",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121009_2612_1715"
+        },
+        {
+          "id": "c_15_1124",
+          "title": "메디큐브",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121010_2612_1124"
+        },
+        {
+          "id": "c_15_1751",
+          "title": "종근당건강",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121011_2612_1751"
+        },
+        {
+          "id": "c_15_1844",
+          "title": "네스프레소",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121012_2612_1844"
+        },
+        {
+          "id": "c_15_1231",
+          "title": "입생로랑 뷰티",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121013_2612_1231"
+        },
+        {
+          "id": "c_15_1041",
+          "title": "폴라로이스 스토어",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121014_2612_1041"
+        },
+        {
+          "id": "c_15_1237",
+          "title": "종근당",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121015_2612_1237"
+        },
+        {
+          "id": "c_15_1245",
+          "title": "Windows11",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121016_2612_1245"
+        },
+        {
+          "id": "c_15_1500",
+          "title": "Npay 우리체크카드",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1500"
+        },
+        {
+          "id": "c_15_1628",
+          "title": "삼성생명",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120707_2612_1628"
+        },
+        {
+          "id": "c_15_1437",
+          "title": "네이버 캘린더",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120107_2612_1437"
+        },
+        {
+          "id": "c_15_1216",
+          "title": "고향사랑기부제 위기브",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120101_2612_1216"
+        },
+        {
+          "id": "c_15_1443",
+          "title": "Npay biz 신한통장",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120106_2612_1443"
+        },
+        {
+          "id": "c_15_1753",
+          "title": "컬리N마트",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120108_2612_1753"
+        },
+        {
+          "id": "c_15_1409",
+          "title": "선플을 응원해",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120110_2612_1409"
+        },
+        {
+          "id": "c_15_1250",
+          "title": "네이버예약",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026112401_2611_1250"
+        },
+        {
+          "id": "c_15_1117",
+          "title": "키움증권",
+          "reward": 15,
+          "category": "ongoing",
+          "note": "진행 중 15원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026112305_2612_1117"
+        },
+        {
+          "id": "c_20_tjsxor",
+          "title": "네이버페이 혜택 동의",
+          "reward": 20,
+          "category": "ongoing",
+          "note": "진행 중 20원 적립",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=130133_261101_tjsxor_1200"
+        }
       ],
-      promos: [
-        { id: "p_kream", title: "KREAM 2차 결제 적립", rewardText: "3천~3만 원", deadline: "오늘 12/16 마감", hot: true, desc: "10·40·80·120만 원 이상 Npay 결제 시 (기간 내 최대 5회)", url: "https://pay.naver.com/member/notice/list" },
-        { id: "p_kyobo", title: "교보문고 온라인", rewardText: "3천 원 적립", deadline: "~12/31", hot: false, desc: "6만 원 이상 Npay 결제 시 (선착순 1인 1회)", url: "https://pay.naver.com/member/notice/200022335?headerType=back" },
-        { id: "p_lotte", title: "롯데시네마 영화 예매", rewardText: "1천 원 추첨", deadline: "~12/31", hot: false, desc: "2만 원 이상 Npay 결제 시 3만 명 추첨", url: "https://pay.naver.com/member/notice/200022385?headerType=back" },
-        { id: "p_nol", title: "NOL 여행 (15~24시)", rewardText: "최대 9천 원", deadline: "~12/31", hot: false, desc: "국내숙소·교통 8만 원 이상 4천 원 등 카테고리별 1회", url: "https://pay.naver.com/member/notice/200022390?headerType=back" },
-        { id: "p_compuzone", title: "컴퓨존 장바구니 결제", rewardText: "4만 원 적립", deadline: "~12/22", hot: false, desc: "200만 원 이상 Npay 결제 시 (결제일+15일 지급)", url: "https://pay.naver.com/member/notice/list" },
-        { id: "p_descente", title: "데상트 공식몰", rewardText: "1만~5만 원", deadline: "~12/31", hot: false, desc: "10·15·30·40만 원 이상 Npay 결제 시", url: "https://pay.naver.com/member/notice/200022316?headerType=back" },
-        { id: "p_kbcar", title: "KB손해보험 다이렉트 자동차보험", rewardText: "최대 2~3만 원", deadline: "~12/31", hot: false, desc: "30만 원 이상 Npay 결제 시 (갱신은 12/22~31)", url: "https://pay.naver.com/member/notice/200022360?headerType=back" }
+      "promos": [
+        {
+          "id": "p_playstation",
+          "title": "PlayStation Store 10% 적립",
+          "rewardText": "최대 5천 원",
+          "deadline": "내일 12/18 마감",
+          "hot": true,
+          "desc": "2만 원 이상 Npay 결제 시 (1인 1회, 최대 5,000P)",
+          "url": "https://www.playstation.com/ko-kr/local/campaigns/special-payment/"
+        },
+        {
+          "id": "p_yes24",
+          "title": "예스24 도서",
+          "rewardText": "3,500원 적립",
+          "deadline": "~12/20",
+          "hot": false,
+          "desc": "6만 원 이상 Npay 결제 시 (1인 1회, 1/2 지급)",
+          "url": "https://pay.naver.com/member/notice/200022336?headerType=back"
+        },
+        {
+          "id": "p_kurly",
+          "title": "컬리",
+          "rewardText": "3천 원 적립",
+          "deadline": "~12/21 10:59",
+          "hot": false,
+          "desc": "8만 원 이상 Npay 결제 시 (1인 1회, 1/22 지급)",
+          "url": "https://pay.naver.com/member/notice/200022326?headerType=back"
+        },
+        {
+          "id": "p_innisfree",
+          "title": "이니스프리",
+          "rewardText": "3천 원 적립",
+          "deadline": "~12/22",
+          "hot": false,
+          "desc": "5만 원 이상 Npay 결제 시 (1인 1회, 1/6 지급)",
+          "url": "https://pay.naver.com/member/notice/200022317?headerType=back"
+        },
+        {
+          "id": "p_compuzone",
+          "title": "컴퓨존 장바구니 결제",
+          "rewardText": "4만 원 적립",
+          "deadline": "~12/22",
+          "hot": false,
+          "desc": "200만 원 이상 Npay 결제 시 (결제일+15일 지급)",
+          "url": "https://pay.naver.com/member/notice/200022375?headerType=back"
+        },
+        {
+          "id": "p_ohou",
+          "title": "오늘의집",
+          "rewardText": "1,500원 적립",
+          "deadline": "~12/27",
+          "hot": false,
+          "desc": "10만 원 이상 Npay 결제 시 (1인 1회, 1/28 지급)",
+          "url": "https://pay.naver.com/member/notice/200022329?headerType=back"
+        },
+        {
+          "id": "p_kyobo",
+          "title": "교보문고 온라인",
+          "rewardText": "3천 원 적립",
+          "deadline": "~12/31",
+          "hot": false,
+          "desc": "6만 원 이상 Npay 결제 시 (1인 1회, 결제일+15일)",
+          "url": "https://pay.naver.com/member/notice/200022335?headerType=back"
+        },
+        {
+          "id": "p_lotte",
+          "title": "롯데시네마 영화 예매",
+          "rewardText": "1천 원 추첨",
+          "deadline": "~12/31",
+          "hot": false,
+          "desc": "2만 원 이상 예매 시 3만 명 추첨 (1/29 지급)",
+          "url": "https://pay.naver.com/member/notice/200022385?headerType=back"
+        },
+        {
+          "id": "p_nol",
+          "title": "NOL 여행 (15~24시)",
+          "rewardText": "최대 9천 원",
+          "deadline": "~12/31",
+          "hot": false,
+          "desc": "국내숙소·교통 8만 원 이상 4천 원 등 카테고리별 1회",
+          "url": "https://pay.naver.com/member/notice/200022390?headerType=back"
+        },
+        {
+          "id": "p_descente",
+          "title": "데상트 공식몰",
+          "rewardText": "1만~5만 원",
+          "deadline": "~12/31",
+          "hot": false,
+          "desc": "10·15·30·40만 원 이상 Npay 결제 시 (1/13 지급)",
+          "url": "https://pay.naver.com/member/notice/200022316?headerType=back"
+        }
       ]
     };
 
-    // 링크부(linksboo.com) — 2026-12-16 추천 목록 중 적립되는 링크만(+30 P / +20 P, YouTube 표시 제외).
+    // 링부(linksboo.com) — 2026-12-17 추천 목록 중 적립되는 링크만(+30 P / +20 P, YouTube 표시 제외).
     // 매일 업데이트 때 clicks를 DEFAULT_FEED와 같은 모양으로 새로 채운다. id는 "lb_"로 시작한다.
     const LINKSBOO_FEED = {
-      updated_date: "2026-12-16",
-      daily_limit: 30,
-      clicks: [
-        { id: "lb_41161", title: "베볼루션 요즘 인기있는 인생티셔츠 소로나옷", reward: 30, category: "p30", note: "올린 사람 · 베볼루션", url: "https://linksboo.com/flow/41161/" },
-        { id: "lb_135004", title: "한국의 바이럴 초콜릿 모찌 🦇", reward: 30, category: "p30", note: "올린 사람 · Odile Vane", url: "https://linksboo.com/flow/135004/" },
-        { id: "lb_95670", title: "솔트몬스터 | 산본 소금빵 바게트 치아바타 빵집", reward: 30, category: "p30", note: "올린 사람 · dalgona_", url: "https://linksboo.com/flow/95670/" },
-        { id: "lb_19154", title: "수원 비로소 프리미엄 독서실", reward: 30, category: "p30", note: "올린 사람 · 현우의하루", url: "https://linksboo.com/flow/19154/" },
-        { id: "lb_135006", title: "한국 학생들은 큰 시험 전에 끈적한 사탕을 먹어요. 그래서 저도 샀어요 🦇", reward: 30, category: "p30", note: "올린 사람 · Odile Vane", url: "https://linksboo.com/flow/135006/" },
-        { id: "lb_44492", title: "보드게임공간 미플즈 상현역", reward: 30, category: "p30", note: "올린 사람 · 소연s", url: "https://linksboo.com/flow/44492/" },
-        { id: "lb_35447", title: "모든렌탈", reward: 30, category: "p30", note: "올린 사람 · 모든렌탈", url: "https://linksboo.com/flow/35447/" },
-        { id: "lb_120886", title: "고스족, 8개월 늦게 두바이 쫄깃 쿠키 먹어보다🦇", reward: 30, category: "p30", note: "올린 사람 · Odile Vane", url: "https://linksboo.com/flow/120886/" },
-        { id: "lb_78874", title: "Frieze Art Fair", reward: 30, category: "p30", note: "올린 사람 · 토게피", url: "https://linksboo.com/flow/78874/" },
-        { id: "lb_153166", title: "자기전에 듣는 오디오북 ‘밤이다안’", reward: 30, category: "p30", note: "올린 사람 · 다안", url: "https://linksboo.com/flow/153166/" },
-        { id: "lb_126824", title: "이미 쓴 블로그 글, 주소만 붙여 넣으면 8개 언어로 🌏", reward: 20, category: "p20", note: "올린 사람 · LINKBOO_SNS", url: "https://linksboo.com/flow/126824/" },
-        { id: "lb_47778", title: "덕영 브이로그", reward: 20, category: "p20", note: "올린 사람 · 양초롱 (같은 제목 3건 중 1)", url: "https://linksboo.com/flow/47778/" },
-        { id: "lb_44483", title: "덕영 브이로그", reward: 20, category: "p20", note: "올린 사람 · 양초롱 (같은 제목 3건 중 2)", url: "https://linksboo.com/flow/44483/" },
-        { id: "lb_18441", title: "도쿄카페 프렌치토스트 레시피", reward: 20, category: "p20", note: "올린 사람 · mint_0921", url: "https://linksboo.com/flow/18441/" },
-        { id: "lb_53811", title: "청담장어", reward: 20, category: "p20", note: "올린 사람 · 달타냥", url: "https://linksboo.com/flow/53811/" },
-        { id: "lb_18530", title: "DAAN CREATIVE", reward: 20, category: "p20", note: "올린 사람 · DAAN", url: "https://linksboo.com/flow/18530/" },
-        { id: "lb_35986", title: "언제 어디서도 괜찮은 내가 되기 위한 심리상담", reward: 20, category: "p20", note: "올린 사람 · 미술심리상담사", url: "https://linksboo.com/flow/35986/" },
-        { id: "lb_135010", title: "밤새 꾸민 내 링크, 아무도 안 눌러 줄 때 🎵", reward: 20, category: "p20", note: "올린 사람 · LINKBOO_SNS", url: "https://linksboo.com/flow/135010/" },
-        { id: "lb_17378", title: "LNG 탱크용 설계 프로그램", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/17378/" },
-        { id: "lb_135002", title: "직장 동료 할머니가 말씀하셨어요: 드세요. 🍘", reward: 20, category: "p20", note: "올린 사람 · Margot", url: "https://linksboo.com/flow/135002/" },
-        { id: "lb_47776", title: "덕영 브이로그", reward: 20, category: "p20", note: "올린 사람 · 양초롱 (같은 제목 3건 중 3)", url: "https://linksboo.com/flow/47776/" },
-        { id: "lb_138112", title: "윤서하 – 마케터라서 보이는 소비 함정 🔍 퇴근 후 10분 짠테크", reward: 20, category: "p20", note: "올린 사람 · 윤서하", url: "https://linksboo.com/flow/138112/" },
-        { id: "lb_138109", title: "맘스터치 — 한국식 싸이버거를 먹어보라고 하셨죠. 🍔", reward: 20, category: "p20", note: "올린 사람 · Grandpa Walt", url: "https://linksboo.com/flow/138109/" },
-        { id: "lb_19546", title: "비밀번호 저장소", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/19546/" },
-        { id: "lb_24038", title: "송전철탑 해석 및 설계자동화 프로그램", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/24038/" },
-        { id: "lb_135012", title: "K-Spot : 한국 여행과 축제를 한눈에", reward: 20, category: "p20", note: "올린 사람 · LINKBOO", url: "https://linksboo.com/flow/135012/" },
-        { id: "lb_95674", title: "타레야끼니꾸 기흥점", reward: 20, category: "p20", note: "올린 사람 · ssong_log", url: "https://linksboo.com/flow/95674/" },
-        { id: "lb_94099", title: "화랑 나들이와 그림의 포도주스", reward: 20, category: "p20", note: "올린 사람 · 토게피", url: "https://linksboo.com/flow/94099/" },
-        { id: "lb_17326", title: "이스캔 글로벌 백신", reward: 20, category: "p20", note: "올린 사람 · haru_93", url: "https://linksboo.com/flow/17326/" },
-        { id: "lb_135000", title: "가장 시끄러운 간식을 샀어요. 🍓🍘", reward: 20, category: "p20", note: "올린 사람 · Margot", url: "https://linksboo.com/flow/135000/" },
-        { id: "lb_135008", title: "핍과 친구들의 서울 대모험", reward: 20, category: "p20", note: "올린 사람 · LINKBOO_SNS", url: "https://linksboo.com/flow/135008/" },
-        { id: "lb_30183", title: "충전식 책 조명, 19가지 LED 및 메모리 기능 눈 관리 3가지 색온도", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/30183/" },
-        { id: "lb_138115", title: "이 정장은 12파운드였습니다. 12,000파운드처럼 보이게 만드는 과정을 지켜보세요. 🪙", reward: 20, category: "p20", note: "올린 사람 · Felix", url: "https://linksboo.com/flow/138115/" },
-        { id: "lb_24044", title: "워드프레스 사이트를 빠르게", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/24044/" },
-        { id: "lb_30804", title: "우리동네 성지폰 삼방점 신규 오픈행사 합니다~ 많은 관심부탁드립니다~", reward: 20, category: "p20", note: "올린 사람 · 우리동네 성지폰 삼방점", url: "https://linksboo.com/flow/30804/" },
-        { id: "lb_29895", title: "관악산 어느 겨울날", reward: 20, category: "p20", note: "올린 사람 · MakeStream", url: "https://linksboo.com/flow/29895/" }
+      "updated_date": "2026-12-17",
+      "daily_limit": 30,
+      "clicks": [
+        {
+          "id": "lb_153166",
+          "title": "자기전에 듣는 오디오북 ‘밤이다안’",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 다안",
+          "url": "https://linksboo.com/flow/153166/"
+        },
+        {
+          "id": "lb_19154",
+          "title": "수원 비로소 프리미엄 독서실",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 현우의하루",
+          "url": "https://linksboo.com/flow/19154/"
+        },
+        {
+          "id": "lb_44492",
+          "title": "보드게임공간 미플즈 상현역",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 소연s",
+          "url": "https://linksboo.com/flow/44492/"
+        },
+        {
+          "id": "lb_120886",
+          "title": "고스족, 8개월 늦게 두바이 쫄깃 쿠키 먹어보다🦇",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · Odile Vane",
+          "url": "https://linksboo.com/flow/120886/"
+        },
+        {
+          "id": "lb_135004",
+          "title": "한국의 바이럴 초콜릿 모찌 🦇",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · Odile Vane",
+          "url": "https://linksboo.com/flow/135004/"
+        },
+        {
+          "id": "lb_78874",
+          "title": "Frieze Art Fair",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 토게피",
+          "url": "https://linksboo.com/flow/78874/"
+        },
+        {
+          "id": "lb_35447",
+          "title": "모든렌탈",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 모든렌탈",
+          "url": "https://linksboo.com/flow/35447/"
+        },
+        {
+          "id": "lb_95670",
+          "title": "솔트몬스터 | 산본 소금빵 바게트 치아바타 빵집",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · dalgona_",
+          "url": "https://linksboo.com/flow/95670/"
+        },
+        {
+          "id": "lb_135006",
+          "title": "한국 학생들은 큰 시험 전에 끈적한 사탕을 먹어요. 그래서 저도 샀어요 🦇",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · Odile Vane",
+          "url": "https://linksboo.com/flow/135006/"
+        },
+        {
+          "id": "lb_41161",
+          "title": "베볼루션 요즘 인기있는 인생티셔츠 소로나옷",
+          "reward": 30,
+          "category": "p30",
+          "note": "올린 사람 · 베볼루션",
+          "url": "https://linksboo.com/flow/41161/"
+        },
+        {
+          "id": "lb_135010",
+          "title": "밤새 꾸민 내 링크, 아무도 안 눌러 줄 때 🎵",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · LINKBOO_SNS",
+          "url": "https://linksboo.com/flow/135010/"
+        },
+        {
+          "id": "lb_138112",
+          "title": "윤서하 – 마케터라서 보이는 소비 함정 🔍 퇴근 후 10분 짠테크",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 윤서하",
+          "url": "https://linksboo.com/flow/138112/"
+        },
+        {
+          "id": "lb_44483",
+          "title": "덕영 브이로그",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 양초롱 (같은 제목 3건 중 1)",
+          "url": "https://linksboo.com/flow/44483/"
+        },
+        {
+          "id": "lb_53811",
+          "title": "청담장어",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 달타냥",
+          "url": "https://linksboo.com/flow/53811/"
+        },
+        {
+          "id": "lb_19546",
+          "title": "비밀번호 저장소",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/19546/"
+        },
+        {
+          "id": "lb_24038",
+          "title": "송전철탑 해석 및 설계자동화 프로그램",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/24038/"
+        },
+        {
+          "id": "lb_35986",
+          "title": "언제 어디서도 괜찮은 내가 되기 위한 심리상담",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 미술심리상담사",
+          "url": "https://linksboo.com/flow/35986/"
+        },
+        {
+          "id": "lb_135002",
+          "title": "직장 동료 할머니가 말씀하셨어요: 드세요. 🍘",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · Margot",
+          "url": "https://linksboo.com/flow/135002/"
+        },
+        {
+          "id": "lb_17378",
+          "title": "LNG 탱크용 설계 프로그램",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/17378/"
+        },
+        {
+          "id": "lb_30804",
+          "title": "우리동네 성지폰 삼방점 신규 오픈행사 합니다~ 많은 관심부탁드립니다~",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 우리동네 성지폰 삼방점",
+          "url": "https://linksboo.com/flow/30804/"
+        },
+        {
+          "id": "lb_29895",
+          "title": "관악산 어느 겨울날",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/29895/"
+        },
+        {
+          "id": "lb_138109",
+          "title": "맘스터치 — 한국식 싸이버거를 먹어보라고 하셨죠. 🍔",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · Grandpa Walt",
+          "url": "https://linksboo.com/flow/138109/"
+        },
+        {
+          "id": "lb_94099",
+          "title": "화랑 나들이와 그림의 포도주스",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 토게피",
+          "url": "https://linksboo.com/flow/94099/"
+        },
+        {
+          "id": "lb_135008",
+          "title": "핍과 친구들의 서울 대모험",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · LINKBOO_SNS",
+          "url": "https://linksboo.com/flow/135008/"
+        },
+        {
+          "id": "lb_24044",
+          "title": "워드프레스 사이트를 빠르게",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/24044/"
+        },
+        {
+          "id": "lb_18441",
+          "title": "도쿄카페 프렌치토스트 레시피",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · mint_0921",
+          "url": "https://linksboo.com/flow/18441/"
+        },
+        {
+          "id": "lb_138115",
+          "title": "이 정장은 12파운드였습니다. 12,000파운드처럼 보이게 만드는 과정을 지켜보세요. 🪙",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · Felix",
+          "url": "https://linksboo.com/flow/138115/"
+        },
+        {
+          "id": "lb_135000",
+          "title": "가장 시끄러운 간식을 샀어요. 🍓🍘",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · Margot",
+          "url": "https://linksboo.com/flow/135000/"
+        },
+        {
+          "id": "lb_17326",
+          "title": "이스캔 글로벌 백신",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · haru_93",
+          "url": "https://linksboo.com/flow/17326/"
+        },
+        {
+          "id": "lb_47778",
+          "title": "덕영 브이로그",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 양초롱 (같은 제목 3건 중 2)",
+          "url": "https://linksboo.com/flow/47778/"
+        },
+        {
+          "id": "lb_135012",
+          "title": "K-Spot : 한국 여행과 축제를 한눈에",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · LINKBOO",
+          "url": "https://linksboo.com/flow/135012/"
+        },
+        {
+          "id": "lb_47776",
+          "title": "덕영 브이로그",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · 양초롱 (같은 제목 3건 중 3)",
+          "url": "https://linksboo.com/flow/47776/"
+        },
+        {
+          "id": "lb_30183",
+          "title": "충전식 책 조명, 19가지 LED 및 메모리 기능 눈 관리 3가지 색온도",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · MakeStream",
+          "url": "https://linksboo.com/flow/30183/"
+        },
+        {
+          "id": "lb_126824",
+          "title": "이미 쓴 블로그 글, 주소만 붙여 넣으면 8개 언어로 🌏",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · LINKBOO_SNS",
+          "url": "https://linksboo.com/flow/126824/"
+        },
+        {
+          "id": "lb_95674",
+          "title": "타레야끼니꾸 기흥점",
+          "reward": 20,
+          "category": "p20",
+          "note": "올린 사람 · ssong_log",
+          "url": "https://linksboo.com/flow/95674/"
+        }
       ],
-      promos: []
+      "promos": []
     };
 
     // 패널나우: 퀵폴·설문 목록. 매일 갱신은 tools/build-panelnow.py 가 PANELNOW_FEED 를 다시 채운다.
     // === PANELNOW_FEED:BEGIN — tools/build-panelnow.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELNOW_FEED = {
-      "updated_date": "2026-12-16",
+      "updated_date": "2026-12-17",
       "source": "https://www.panelnow.co.kr/quickpoll",
       "note": "비로그인 상태에서는 대표·공통 설문만 보여요. 로그인하면 내게 온 맞춤 설문이 더 열립니다.",
       "quickpolls": [
         {
+          "id": "qp_20261217",
+          "title": "♻️ 분리수거할 때 헷갈리는 쓰레기는? 🗑️",
+          "point": 6,
+          "sta": "2026.12.17",
+          "end": "2026.12.23",
+          "votes": 4458,
+          "isNew": true
+        },
+        {
           "id": "qp_20261216",
           "title": "🤍 친구나 연인의 사소한 배려 중 가장 고마운 것은? 🎁",
-          "point": 6,
+          "point": 3,
           "sta": "2026.12.16",
           "end": "2026.12.22",
-          "votes": 10923,
-          "isNew": true
+          "votes": 15263,
+          "isNew": false
         },
         {
           "id": "qp_20261215",
@@ -445,7 +1117,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.15",
           "end": "2026.12.21",
-          "votes": 15692,
+          "votes": 16414,
           "isNew": false
         },
         {
@@ -454,7 +1126,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.14",
           "end": "2026.12.20",
-          "votes": 17332,
+          "votes": 17760,
           "isNew": false
         },
         {
@@ -463,16 +1135,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.13",
           "end": "2026.12.17",
-          "votes": 17931,
-          "isNew": false
-        },
-        {
-          "id": "qp_20261212",
-          "title": "🎉 좋은 소식을 전했을 때, 가장 기분 좋은 반응은? 🤗",
-          "point": 3,
-          "sta": "2026.12.12",
-          "end": "2026.12.16",
-          "votes": 18025,
+          "votes": 18248,
           "isNew": false
         }
       ],
@@ -566,7 +1229,7 @@ ul.list > li:first-child { border-top: 0; }
 
     // === PANELPOWER_FEED:BEGIN — tools/build-panelpower.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELPOWER_FEED = {
-      "updated_date": "2026-12-16",
+      "updated_date": "2026-12-17",
       "source": "https://panel.co.kr/",
       "offline": [
         {
@@ -746,7 +1409,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-16",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156776",
@@ -755,7 +1418,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-16",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157080",
@@ -764,7 +1427,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-16",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156864",
@@ -773,7 +1436,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-17",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156975",
@@ -782,7 +1445,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-17",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157086",
@@ -791,7 +1454,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-16",
           "end": "2026-12-17",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157075",
@@ -800,7 +1463,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-17",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156979",
@@ -809,7 +1472,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-18",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156934",
@@ -818,7 +1481,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-16",
           "end": "2026-12-18",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157100",
@@ -827,7 +1490,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-18",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156957",
@@ -836,7 +1499,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-16",
           "end": "2026-12-21",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157066",
@@ -845,7 +1508,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-21",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157020",
@@ -854,7 +1517,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-21",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "157045",
@@ -863,7 +1526,7 @@ ul.list > li:first-child { border-top: 0; }
           "payMin": null,
           "sta": "2026-12-15",
           "end": "2026-12-24",
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "156901",
@@ -1289,7 +1952,7 @@ ul.list > li:first-child { border-top: 0; }
           "isNew": false
         }
       ],
-      "dropped": 12
+      "dropped": 0
     };
     // === PANELPOWER_FEED:END
 
