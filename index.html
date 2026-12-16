@@ -180,8 +180,9 @@ ul.list > li:first-child { border-top: 0; }
 
 /* 링크부: 하루 적립 한도 안내 */
 .limit { display: flex; align-items: baseline; gap: 8px; margin: 16px 6px 2px; font-size: 13px; color: var(--muted); }
+.limit p { flex: 1 1 auto; min-width: 0; }
 .limit b { color: var(--text); font-weight: 600; }
-.limit span { margin-left: auto; color: var(--faint); font-variant-numeric: tabular-nums; }
+.limit span { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .soon { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 40px 24px; text-align: center; margin-top: 4px; }
 .soon h3 { font-size: 19px; font-weight: 600; word-break: keep-all; }
@@ -520,7 +521,7 @@ ul.list > li:first-child { border-top: 0; }
 
       const two = currentTab === "all";
       root.innerHTML = `
-        <div class="limit"><b>하루 최대 ${FEED.daily_limit || 30}회</b>까지 적립돼요<span>오늘 링크 ${FEED.clicks.length}건</span></div>
+        <div class="limit"><p><b>하루 최대 ${FEED.daily_limit || 30}회</b>까지 적립돼요</p><span>오늘 링크 ${FEED.clicks.length}건</span></div>
         <div class="board${two ? " two" : ""}">${parts.join("")}</div>`;
       bindItems(root);
     }
