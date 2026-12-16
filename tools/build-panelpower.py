@@ -95,6 +95,10 @@ def day(value):
     return str(value or "")[:10]
 
 
+def iso(value):
+    return day(value).replace(".", "-")
+
+
 def read_feed(path):
     """index.html 에 쓰여 있는 지금의 PANELPOWER_FEED 를 읽는다(API가 막혔을 때 그대로 이어 쓰기 위해)."""
     try:
@@ -163,6 +167,7 @@ def main():
         print("좌담회: 목록을 받지 못했습니다 (%s) → 직전 목록 %d건 유지" % (offline_err, len(offline)))
 
     online, new_on, dropped = [], [], []
+    expired = 0
     for it in online_raw:
         sid = str(it.get("surveyId") or "").strip()
         if not sid:
@@ -200,10 +205,17 @@ def main():
             new_on.append(sid)
     online.sort(key=lambda x: (not x["isNew"], x["end"], -x["payMax"]))
     if online_err:
-        # 못 받았으면 지금 화면에 쓰던 조사참여 목록을 그대로 쓴다
-        online = [dict(it, isNew=False) for it in (prev_feed.get("online") or [])]
+        # 못 받았으면 지금 화면에 쓰던 조사참여 목록을 그대로 쓴다(기간이 지난 건은 뺀다).
+        carried = []
+        for it in (prev_feed.get("online") or []):
+            if it.get("end") and iso(it["end"]) < today.isoformat():
+                expired += 1
+                continue
+            carried.append(dict(it, isNew=False))
+        online = carried
         online_total = len(online)
-        print("조사참여: 목록을 받지 못했습니다 (%s) → 직전 목록 %d건 유지" % (online_err, len(online)))
+        print("조사참여: 목록을 받지 못했습니다 (%s) → 직전 목록 유지 %d건 (기간 지난 %d건 제외)"
+              % (online_err, len(online), expired))
 
     feed = {
         "updated_date": today.isoformat(),
