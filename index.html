@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>네이버페이 적립함</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-muted: #eef2f5;
+      --text: #11161c;
+      --text-sub: #5c6672;
+      --text-faint: #8b95a1;
+      --border: rgba(17, 22, 28, 0.08);
+      --green: #03c75a;
+      --green-deep: #02a94b;
+      --green-soft: rgba(3, 199, 90, 0.12);
+      --gold: #d97706;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --shadow: 0 1px 2px rgba(17, 22, 28, 0.04), 0 6px 20px rgba(17, 22, 28, 0.04);
+      --radius: 16px;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1013;
+        --surface: #171b20;
+        --surface-muted: #1f252c;
+        --text: #f3f5f7;
+        --text-sub: #a0aab6;
+        --text-faint: #6f7a87;
+        --border: rgba(255, 255, 255, 0.09);
+        --green: #05d663;
+        --green-deep: #03b853;
+        --green-soft: rgba(5, 214, 99, 0.15);
+        --gold: #fbbf24;
+        --gold-soft: rgba(251, 191, 36, 0.16);
+        --red: #fb7185;
+        --red-soft: rgba(251, 113, 133, 0.14);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), #22c55e, var(--gold));
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .badge-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .title {
+      margin: 8px 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .stats {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat {
+      background: var(--surface-muted);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: block;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-val.green {
+      color: var(--green);
+    }
+
+    .stat-val.gold {
+      color: var(--gold);
+    }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .toggle-hide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .toggle-hide input {
+      accent-color: var(--green);
+      margin: 0;
+    }
+
+    .section {
+      margin-top: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 0 2px 8px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.18s, transform 0.1s;
+    }
+
+    .item.done {
+      opacity: 0.52;
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 999px;
+      border: 1.8px solid var(--text-faint);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      color: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .item.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-btn svg {
+      width: 14px;
+      height: 14px;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+
+    .item.done .check-btn svg {
+      opacity: 1;
+    }
+
+    .item-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .item.done .item-title {
+      text-decoration: line-through;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pill.reward {
+      background: var(--green-soft);
+      color: var(--green-deep);
+    }
+
+    .pill.hot {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .pill.promo {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .item-note {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .go-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .go-link:active {
+      transform: scale(0.96);
+    }
+
+    .item.done .go-link {
+      background: var(--surface-muted);
+      color: var(--text-sub);
+    }
+
+    .promo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .promo-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .promo-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .promo-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    .promo-link {
+      color: var(--green-deep);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .footer-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="badge-date" id="dateBadge">2026-12-16 업데이트</span>
+          <h1 class="title">네이버페이 적립함</h1>
+          <p class="subtitle">링크를 누르면 자동으로 완료 체크돼요. 매일 아침 브리핑 때 새 목록으로 채워집니다.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">클릭 적립 완료</span>
+          <span class="stat-val green" id="statDone">0 / 0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">체크한 예상 적립</span>
+          <span class="stat-val gold" id="statWon">0원</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">12월 결제 혜택</span>
+          <span class="stat-val" id="statPromo">0건</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="all">전체</button>
+        <button class="tab" data-tab="new">오늘 신규</button>
+        <button class="tab" data-tab="high">15원 이상</button>
+        <button class="tab" data-tab="promo">결제 프로모션</button>
+      </div>
+      <label class="toggle-hide">
+        <input type="checkbox" id="hideDone" />
+        완료 숨기기
+      </label>
+    </div>
+
+    <main id="content"></main>
+
+    <footer class="footer-actions">
+      <span>결제 프로모션은 결제창 하단 ‘포인트 혜택’ 표시를 꼭 확인하세요.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <a class="btn-ghost" href="https://appchicken.co.kr/naverpay" target="_blank" rel="noopener">전체 모음 원본 열기</a>
+        <span class="btn-ghost" style="cursor:default; color:var(--text-sub);">매일 아침 자동 업데이트</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DEFAULT_FEED = {
+      updated_date: "2026-12-16",
+      clicks: [
+        { id: "c_261216_gmarket", title: "지마켓 꼭 멤버십", reward: 15, category: "new", note: "오늘 신규 · 클릭 후 3초 머물기", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121603_2612_1535" },
+        { id: "c_261216_nesp1", title: "네스프레소 ①", reward: 10, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261216_1612" },
+        { id: "c_261216_nesp2", title: "네스프레소 ②", reward: 10, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_pointdraw_261216_1677" },
+        { id: "c_261216_scroll", title: "결제홈 15초 스크롤", reward: 10, category: "new", note: "오늘 신규 · 월 5회까지 적립", url: "https://new-m.pay.naver.com/historybenefit/home" },
+        { id: "c_261216_benefit", title: "Npay 혜택 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261216" },
+        { id: "c_261216_moneycard", title: "Npay 머니카드 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_moneycard_261216" },
+        { id: "c_261216_loan", title: "Npay 주택담보대출 클릭", reward: 1, category: "new", note: "오늘 신규", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_loan_house_261216" },
+        { id: "c_261216_pet", title: "마이펫 키우기", reward: 0, category: "new", note: "오늘 신규 · 랜덤 적립", url: "https://new-m.pay.naver.com/public/sharing/paypet" },
+
+        { id: "c_15_1113", title: "클릭 적립 캠페인 #1", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121401_2612_1113" },
+        { id: "c_15_1133", title: "클릭 적립 캠페인 #2", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121402_2612_1133" },
+        { id: "c_15_1715", title: "클릭 적립 캠페인 #3", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121404_2612_1715" },
+        { id: "c_15_1053", title: "클릭 적립 캠페인 #4", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121201_2612_03_1053" },
+        { id: "c_15_1543", title: "클릭 적립 캠페인 #5", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121001_2612_1543" },
+        { id: "c_15_1218", title: "클릭 적립 캠페인 #6", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121104_2612_1218" },
+        { id: "c_15_1034a", title: "클릭 적립 캠페인 #7", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121002_2612_1034" },
+        { id: "c_15_1034b", title: "클릭 적립 캠페인 #8", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121003_2612_1034" },
+        { id: "c_15_1726", title: "클릭 적립 캠페인 #9", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121004_2612_1726" },
+        { id: "c_15_1037", title: "클릭 적립 캠페인 #10", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121005_2612_1037" },
+        { id: "c_15_1038", title: "클릭 적립 캠페인 #11", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121006_2612_1038" },
+        { id: "c_15_1435", title: "클릭 적립 캠페인 #12", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121007_2612_1435" },
+        { id: "c_15_1721", title: "클릭 적립 캠페인 #13", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121008_2612_1721" },
+        { id: "c_15_1715b", title: "클릭 적립 캠페인 #14", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121009_2612_1715" },
+        { id: "c_15_1124", title: "클릭 적립 캠페인 #15", reward: 15, category: "ongoing", note: "진행 중 15원 적립", url: "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026121010_2612_1124" }
+      ],
+      promos: [
+        { id: "p_kream", title: "KREAM 2차 결제 적립", rewardText: "3천~3만 원", deadline: "오늘 12/16 마감", hot: true, desc: "10·40·80·120만 원 이상 Npay 결제 시 (기간 내 최대 5회)", url: "https://pay.naver.com/member/notice/list" },
+        { id: "p_kyobo", title: "교보문고 온라인", rewardText: "3천 원 적립", deadline: "~12/31", hot: false, desc: "6만 원 이상 Npay 결제 시 (선착순 1인 1회)", url: "https://pay.naver.com/member/notice/200022335?headerType=back" },
+        { id: "p_lotte", title: "롯데시네마 영화 예매", rewardText: "1천 원 추첨", deadline: "~12/31", hot: false, desc: "2만 원 이상 Npay 결제 시 3만 명 추첨", url: "https://pay.naver.com/member/notice/200022385?headerType=back" },
+        { id: "p_nol", title: "NOL 여행 (15~24시)", rewardText: "최대 9천 원", deadline: "~12/31", hot: false, desc: "국내숙소·교통 8만 원 이상 4천 원 등 카테고리별 1회", url: "https://pay.naver.com/member/notice/200022390?headerType=back" },
+        { id: "p_compuzone", title: "컴퓨존 장바구니 결제", rewardText: "4만 원 적립", deadline: "~12/22", hot: false, desc: "200만 원 이상 Npay 결제 시 (결제일+15일 지급)", url: "https://pay.naver.com/member/notice/list" },
+        { id: "p_descente", title: "데상트 공식몰", rewardText: "1만~5만 원", deadline: "~12/31", hot: false, desc: "10·15·30·40만 원 이상 Npay 결제 시", url: "https://pay.naver.com/member/notice/200022316?headerType=back" },
+        { id: "p_kbcar", title: "KB손해보험 다이렉트 자동차보험", rewardText: "최대 2~3만 원", deadline: "~12/31", hot: false, desc: "30만 원 이상 Npay 결제 시 (갱신은 12/22~31)", url: "https://pay.naver.com/member/notice/200022360?headerType=back" }
+      ]
+    };
+
+    function loadFeed() {
+      try {
+        const raw = localStorage.getItem("npay_daily_feed");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.clicks) && Array.isArray(parsed.promos)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return DEFAULT_FEED;
+    }
+
+    const FEED = loadFeed();
+    let currentTab = sessionStorage.getItem("npay_tab") || "all";
+    let hideDone = sessionStorage.getItem("npay_hide_done") === "1";
+
+    function isDone(id) {
+      return localStorage.getItem("done_" + id) === "1";
+    }
+
+    function setDone(id, val) {
+      if (val) localStorage.setItem("done_" + id, "1");
+      else localStorage.removeItem("done_" + id);
+    }
+
+    function updateStats() {
+      const total = FEED.clicks.length;
+      let doneCount = 0;
+      let won = 0;
+      FEED.clicks.forEach(item => {
+        if (isDone(item.id)) {
+          doneCount++;
+          won += Number(item.reward || 0);
+        }
+      });
+      document.getElementById("dateBadge").textContent = FEED.updated_date + " 업데이트";
+      document.getElementById("statDone").textContent = `${doneCount} / ${total}`;
+      document.getElementById("statWon").textContent = `${won.toLocaleString()}원`;
+      document.getElementById("statPromo").textContent = `${FEED.promos.length}건`;
+    }
+
+    function checkIconSvg() {
+      return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg>`;
+    }
+
+    function renderClickItem(item) {
+      const done = isDone(item.id);
+      const rewardLabel = item.reward > 0 ? `+${item.reward}원` : "랜덤";
+      const isNew = item.category === "new";
+      return `
+        <article class="item ${done ? "done" : ""}" data-id="${item.id}">
+          <button class="check-btn" type="button" aria-label="완료 표시">${checkIconSvg()}</button>
+          <div class="item-body">
+            <div class="item-top">
+              <span class="item-title">${item.title}</span>
+              <span class="pill reward">${rewardLabel}</span>
+              ${isNew ? `<span class="pill hot">NEW</span>` : ""}
+            </div>
+            ${item.note ? `<p class="item-note">${item.note}</p>` : ""}
+          </div>
+          <a class="go-link" href="${item.url}" target="_blank" rel="noopener">받기</a>
+        </article>
+      `;
+    }
+
+    function renderPromoItem(p) {
+      return `
+        <article class="promo-card">
+          <div class="promo-head">
+            <h3 class="promo-title">${p.title}</h3>
+            <span class="pill ${p.hot ? "hot" : "promo"}">${p.rewardText}</span>
+          </div>
+          <p class="promo-desc">${p.desc}</p>
+          <div class="promo-foot">
+            <span>기간: ${p.deadline}</span>
+            <a class="promo-link" href="${p.url}" target="_blank" rel="noopener">공지 확인 →</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      updateStats();
+      const root = document.getElementById("content");
+      let html = "";
+
+      const filterClicks = (list) => hideDone ? list.filter(x => !isDone(x.id)) : list;
+
+      if (currentTab === "all" || currentTab === "new" || currentTab === "high") {
+        let newItems = FEED.clicks.filter(x => x.category === "new");
+        let ongoingItems = FEED.clicks.filter(x => x.category !== "new");
+
+        if (currentTab === "high") {
+          newItems = newItems.filter(x => x.reward >= 15);
+          ongoingItems = ongoingItems.filter(x => x.reward >= 15);
+        } else if (currentTab === "new") {
+          ongoingItems = [];
+        }
+
+        const visibleNew = filterClicks(newItems);
+        const visibleOngoing = filterClicks(ongoingItems);
+
+        if (currentTab !== "high" && newItems.length > 0) {
+          html += `
+            <section class="section">
+              <div class="section-head">
+                <h2 class="section-title">오늘 새로 뜬 링크</h2>
+                <span class="section-count">${visibleNew.length}건</span>
+              </div>
+              <div class="grid two-col">
+                ${visibleNew.length ? visibleNew.map(renderClickItem).join("") : `<div class="empty">오늘 신규 링크를 모두 완료했어요!</div>`}
+              </div>
+            </section>
+          `;
+        }
+
+        if (currentTab !== "new") {
+          const merged = currentTab === "high" ? [...visibleNew, ...visibleOngoing] : visibleOngoing;
+          if (merged.length > 0 || currentTab === "high") {
+            html += `
+              <section class="section">
+                <div class="section-head">
+                  <h2 class="section-title">${currentTab === "high" ? "15원 이상 클릭 적립" : "진행 중 15원 클릭 적립"}</h2>
+                  <span class="section-count">${merged.length}건</span>
+                </div>
+                <div class="grid two-col">
+                  ${merged.length ? merged.map(renderClickItem).join("") : `<div class="empty">표시할 항목이 없어요.</div>`}
+                </div>
+              </section>
+            `;
+          }
+        }
+      }
+
+      if (currentTab === "all" || currentTab === "promo") {
+        html += `
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">진행 중 결제 프로모션</h2>
+              <span class="section-count">${FEED.promos.length}건</span>
+            </div>
+            <div class="grid two-col">
+              ${FEED.promos.map(renderPromoItem).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      root.innerHTML = html;
+
+      root.querySelectorAll(".item").forEach(el => {
+        const id = el.getAttribute("data-id");
+        el.querySelector(".check-btn").addEventListener("click", () => {
+          setDone(id, !isDone(id));
+          render();
+        });
+        el.querySelector(".go-link").addEventListener("click", () => {
+          if (!isDone(id)) {
+            setDone(id, true);
+            setTimeout(render, 180);
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      if (btn.getAttribute("data-tab") === currentTab) btn.classList.add("active");
+      else btn.classList.remove("active");
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        sessionStorage.setItem("npay_tab", currentTab);
+        document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    const hideInput = document.getElementById("hideDone");
+    hideInput.checked = hideDone;
+    hideInput.addEventListener("change", () => {
+      hideDone = hideInput.checked;
+      sessionStorage.setItem("npay_hide_done", hideDone ? "1" : "0");
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
