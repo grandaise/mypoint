@@ -183,6 +183,8 @@ a{color:var(--accent)}
   display:grid;place-items:center;
   transition:background .15s,border-color .15s,transform .1s;
 }
+.check-btn{position:relative}
+.check-btn::after{content:"";position:absolute;inset:-8px;border-radius:50%} /* 터치 영역 44px (HIG 최소치) */
 .check-btn:active{transform:scale(.92)}
 .check-btn svg{width:15px;height:15px;opacity:0;transform:scale(.7);transition:opacity .12s,transform .18s}
 .item.done .check-btn{background:var(--pos);border-color:var(--pos)}
@@ -521,12 +523,17 @@ a{color:var(--accent)}
     }
 
     document.querySelectorAll(".tab").forEach(btn => {
-      if (btn.getAttribute("data-tab") === currentTab) btn.classList.add("active");
-      else btn.classList.remove("active");
+      const on = btn.getAttribute("data-tab") === currentTab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.addEventListener("click", () => {
         currentTab = btn.getAttribute("data-tab");
         sessionStorage.setItem("npay_tab", currentTab);
-        document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab").forEach(b => {
+          const isOn = b === btn;
+          b.classList.toggle("active", isOn);
+          b.setAttribute("aria-pressed", isOn ? "true" : "false");
+        });
         render();
       });
     });
