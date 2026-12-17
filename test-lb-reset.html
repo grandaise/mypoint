@@ -340,6 +340,10 @@ ul.list > li:first-child { border-top: 0; }
 <script>
 /* TEMP 확인용 — 배포 검증 후 삭제. ?seed=1 로 열면 어제/오늘 체크를 심는다. */
 (function(){
+  if (/[?&]clear=1/.test(location.search)) {
+    ["mp_checks", "done_lb_153166", "done_lb_19154", "mp_test_npay"].forEach(function(k){ localStorage.removeItem(k); });
+    return;
+  }
   if (!/[?&]seed=1/.test(location.search)) return;
   var now = Date.now();
   localStorage.setItem("mp_checks", JSON.stringify({
@@ -2689,7 +2693,7 @@ ul.list > li:first-child { border-top: 0; }
 
 /* TEMP 확인용 출력 — 배포 검증 후 삭제 */
 (function(){
-  if (!/[?&]seed=1/.test(location.search)) return;
+  if (!/[?&](seed=1|clear=1)/.test(location.search)) return;
   var ids = ["lb_153166", "lb_19154", "c_261217_npay3"];
   var out = [];
   out.push("SELFTEST mp_checks=" + (localStorage.getItem("mp_checks") || "{}"));
