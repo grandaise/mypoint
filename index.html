@@ -1883,7 +1883,7 @@ ul.list > li:first-child { border-top: 0; }
           { key: "p20", label: "+20 P" }
         ],
         secondary: (feed, done, total) => ({ value: `${Math.max(0, total - done)}건`, label: "남은 링크" }),
-        footNote: "링크부 포인트는 링크를 열어 실제로 방문해야 집계돼요. 하루 30회까지 적립되고, 완료·실패 표시는 My Dashboard에 연결된 기기끼리 맞춰집니다."
+        footNote: "링크부 포인트는 링크를 열어 실제로 방문해야 집계돼요. 하루 30회까지 적립되고, 체크 상태는 매일 자정(00:00)에 자동으로 초기화됩니다. 완료·실패 표시는 My Dashboard에 연결된 기기끼리 맞춰집니다."
       },
       panelnow: {
         name: "패널나우", feedKey: null, fallback: null,
@@ -1954,6 +1954,10 @@ ul.list > li:first-child { border-top: 0; }
     const CHECKS_KEY = "mp_checks";
     let checks = {};
     try { checks = JSON.parse(localStorage.getItem(CHECKS_KEY) || "{}") || {}; } catch (e) { checks = {}; }
+    // 링크부(lb_*)는 링크부에서 매일 새로 적립되므로, 한국 시간(KST) 자정을 지난 체크는 없는 것으로 본다.
+    // 네이버페이·패널파워·패널나우·에이아이웍스 등 lb_가 아닌 항목은 날짜와 상관없이 그대로 둔다.
+    const todayStartKst = () => Math.floor((Date.now() + 9 * 3600000) / 86400000) * 86400000 - 9 * 3600000;
+    const isStaleLink = id => id.startsWith("lb_") && ((checks[id] && checks[id].t) || 0) < todayStartKst();
     // 예전 방식(done_아이디 = "1")으로 저장된 체크를 옮겨 온다. 시각은 가장 이르게(1) 둬서 다른 기기 기록이 이긴다.
     Object.keys(localStorage).forEach(k => {
       if (k.startsWith("done_")) {
@@ -1963,9 +1967,17 @@ ul.list > li:first-child { border-top: 0; }
       }
     });
     const saveChecks = () => { try { localStorage.setItem(CHECKS_KEY, JSON.stringify(checks)); } catch (e) {} };
+    // 자정을 지나 남은 링크부 체크를 저장소에서 지운다(다른 기기에서 되살아나지 않게 동기화에서도 정리).
+    const purgeStaleLinks = () => {
+      let dropped = false;
+      Object.keys(checks).forEach(id => { if (isStaleLink(id)) { delete checks[id]; dropped = true; } });
+      if (dropped) saveChecks();
+      return dropped;
+    };
+    purgeStaleLinks();
     saveChecks();
 
-    const statusOf = id => (checks[id] && checks[id].s) || "";
+    const statusOf = id => (isStaleLink(id) ? "" : (checks[id] && checks[id].s) || "");
     const isDone = id => statusOf(id) === "done";
     const isHandled = id => statusOf(id) !== "";   // 완료 또는 실패
     function setStatus(id, st) {
@@ -2006,6 +2018,7 @@ ul.list > li:first-child { border-top: 0; }
 
       // 원격과 이 기기 기록을 합치고, 달라졌으면 올린다
       async function run() {
+        if (purgeStaleLinks()) render();   // 자정을 지난 링크부 체크 정리
         if (!token()) { show("off", "이 기기만", "My Dashboard 설정에서 이 기기를 연결하면 다른 기기와 체크가 맞춰져요."); return; }
         show("busy", "동기화 중");
         for (let attempt = 0; attempt < 3; attempt++) {
@@ -2016,8 +2029,10 @@ ul.list > li:first-child { border-top: 0; }
             if (!merged[id] || (v.t || 0) > (merged[id].t || 0)) merged[id] = v;
           }
           const cutoff = Date.now() - KEEP_MS;
+          const dayStart = todayStartKst();
           for (const [id, v] of Object.entries(merged)) {
-            if ((v.t || 0) > 1 && v.t < cutoff) delete merged[id];
+            if ((v.t || 0) > 1 && v.t < cutoff) delete merged[id];                      // 90일 지난 기록
+            else if (id.startsWith("lb_") && (v.t || 0) < dayStart) delete merged[id];  // 자정을 지난 링크부 체크
           }
           const changedLocal = JSON.stringify(merged) !== JSON.stringify(checks);
           checks = merged; saveChecks();
