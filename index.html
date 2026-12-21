@@ -215,7 +215,7 @@ ul.list > li:first-child { border-top: 0; }
 .qtitle { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
 .item.done .qtitle { color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px; }
 .qhint { margin-top: 6px; font-size: 13px; color: var(--muted); word-break: keep-all; }
-.qhint b { color: var(--text); font-weight: 600; margin-right: 6px; }
+.qhint b { color: var(--text); font-weight: 600; }
 .qpad { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; }
 .qwhen { font-size: 12.5px; color: var(--faint); word-break: keep-all; }
 .qacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
@@ -1667,7 +1667,7 @@ ul.list > li:first-child { border-top: 0; }
               <span class="pill type">오늘의 퀴즈</span>
             </div>
             <h3 class="qtitle">${q.question}</h3>
-            ${q.hint ? `<p class="qhint"><b>힌트</b>${q.hint}</p>` : ""}
+            ${q.hint ? `<p class="qhint"><b>힌트</b> ${q.hint}</p>` : ""}
             <div class="qpad">
               <span class="pill reward">${q.reward}</span>
               <span class="qwhen">맞힌 당일~다음 날 자정(KST)까지 ‘받을 보상’에서 직접 받기 · 매일 01:00~24:00(00~01시 정산)</span>
