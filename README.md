@@ -12,8 +12,8 @@ GitHub Pages로 서비스됩니다.
   (GitHub Pages가 이 저장소의 `gh-pages` 브랜치 `/`를 바라보고 있습니다. 피클 앱 토큰에는 Pages 설정 변경 권한이 없어서, 소스 브랜치는 웹 화면에서만 바꿀 수 있습니다.)
 - 이 작업장의 체크아웃은 푸시 설정이 `main`과 `gh-pages` 두 브랜치에 동시에 반영되도록 맞춰져 있습니다(두 브랜치 내용은 항상 같습니다). 그냥 `git push` 하면 됩니다.
 - 상단 탭: `네이버페이`(기본) / `링크부`(`#linksboo`) / `패널파워`(`#panelpower`) / `패널나우`(`#panelnow`) / `에이아이웍스`(`#aiworks`) — 2026-12-16에 `설문·부업`(`#survey`) 탭을 빼고 패널나우·에이아이웍스 탭으로 나눴습니다. `#survey` 로 들어오면 `#panelnow` 로 바꿔 줍니다. 링크부 탭은 2026-12-21 포인트 개편(운영정책 v1.29, 링크 방문 적립 `+30 P`/`+20 P` 폐지)에 맞춰 2026-12-22에 **퀴즈·리워드 참여 리스트**로 바뀌었습니다.
-  - `LINKSBOO_FEED` 모양: `{ updated_date, source, notice, quizzes:[{id,kind,question,hint,reward,url,answerUrl}], missions:[{id,title,reward,note,url,cta}], lounge:[{id,title,reward,note,url,cta}], loungeNote }`. 필터는 `전체` / `퀴즈(RP)` / `상시(RP)` / `라운지(LP)`, 상단 요약은 `오늘 확인 N / 전체`(퀴즈 1 + 상시 2 + 라운지 5 = 8건). 체크는 `mp_checks`의 `lb_` 키(기기 간 동기화 동일).
-  - id 규칙: 오늘의 퀴즈·광고 퀴즈 `lb_quiz_*`와 라운지 LP `lb_lp_*`는 하루 단위 항목이라 KST 자정에 체크가 초기화되고(`isStaleLink`/`purgeStaleLinks`), 상시 1회 미션 `lb_once_*`는 자정 초기화에서 빠집니다(`isDailyLink`).
+  - `LINKSBOO_FEED` 모양: `{ updated_date, source, notice, quizzes:[{id,kind,question,hint,reward,url,answerUrl}], missions:[], lounge:[{id,title,reward,note,url,cta}], loungeNote }`. 상시 1회 리워드 미션 2건(`lb_once_start4`, `lb_once_referral`)은 2026-12-22에 빼서 `missions`는 빈 배열이고, 비어 있으면 상시 미션 섹션은 그려지지 않습니다. 필터는 `전체` / `퀴즈(RP)` / `라운지(LP)` 3개, 상단 요약은 `오늘 확인 N / 전체`(퀴즈 1 + 라운지 5 = 6건, `라운지 LP 5건`). 체크는 `mp_checks`의 `lb_` 키(기기 간 동기화 동일).
+  - id 규칙: 오늘의 퀴즈·광고 퀴즈 `lb_quiz_*`와 라운지 LP `lb_lp_*`는 하루 단위 항목이라 KST 자정에 체크가 초기화됩니다(`isStaleLink`/`purgeStaleLinks`).
   - 매일 갱신: `https://linksboo.com/lounge/`에서 로그인 없이 보이는 오늘의 퀴즈 카드(광고/AI 퀴즈, 질문·힌트·보상·정답 확인 링크)를 `LINKSBOO_FEED.quizzes`에 넣습니다(오늘 공개된 카드가 여러 개면 모두). 라운지 LP 항목은 정책 v1.29 표(출석 100·글 300·댓글 100·좋아요 20·이웃 수조 돌봄 300 LP) 그대로입니다.
 - 설문·부업 탭은 없앴습니다. 엠브레인 출금·소멸 조건은 패널파워 탭 목록의 footer 안내로, 패널나우·에이아이웍스의 출금·정산 조건은 각 탭의 목록 위 한 줄과 footer 안내로 옮겼습니다.
 - 패널파워 탭(`#panelpower`, 2026-12-16 추가): 엠브레인 패널파워(`panel.co.kr`) 공개 목록을 정적 데이터로 보여 줍니다.

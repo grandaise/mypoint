@@ -901,7 +901,8 @@ ul.list > li:first-child { border-top: 0; }
     // 링부(linksboo.com) — 2026-12-22 포인트·리워드 운영정책 v1.29 기준.
     // 2026-12-21 개편으로 링크 방문 적립(+30 P / +20 P)은 폐지되어, 링크부 탭은 '퀴즈·리워드 참여 리스트'로 구성한다.
     // 오늘의 퀴즈는 https://linksboo.com/lounge/ 에서 로그인 없이 보이는 그대로(2026-12-22 기준 1건)이며,
-    // 새 퀴즈가 공개되면 quizzes에 추가한다. id 규칙: 퀴즈 lb_quiz_* (매일 자정 초기화) · 라운지 LP lb_lp_* (매일 자정 초기화) · 상시 1회 lb_once_* (초기화 안 함).
+    // 새 퀴즈가 공개되면 quizzes에 추가한다. id 규칙: 퀴즈 lb_quiz_* · 라운지 LP lb_lp_* (둘 다 매일 자정 초기화).
+    // 상시 1회 미션(missions)은 2026-12-22에 빼서 빈 배열 — missions가 비어 있으면 상시 섹션은 그려지지 않는다.
     const LINKSBOO_FEED = {
       "updated_date": "2026-12-22",
       "source": "https://linksboo.com/lounge/",
@@ -918,24 +919,7 @@ ul.list > li:first-child { border-top: 0; }
           "answerUrl": "https://linksboo.com/linkboo-service-explain/"
         }
       ],
-      "missions": [
-        {
-          "id": "lb_once_start4",
-          "title": "링부 시작하기 4단계 완료",
-          "reward": "500 RP",
-          "note": "① 포인트 상점 둘러보기 ② 회원 링크 하나 둘러보기 ③ 휴대폰 인증 ④ 오늘의 퀴즈 참여 — 네 단계를 모두 마치면 1회 지급",
-          "url": "https://linksboo.com/",
-          "cta": "링부 열기"
-        },
-        {
-          "id": "lb_once_referral",
-          "title": "추천인 코드 등록 보상",
-          "reward": "본인 500 RP · 추천인 300 RP",
-          "note": "추천인 코드를 등록한 상태로 휴대폰 인증을 마치면 1회 지급 · 코드는 한 번만 등록 가능",
-          "url": "https://linksboo.com/",
-          "cta": "링부 열기"
-        }
-      ],
+      "missions": [],
       "lounge": [
         { "id": "lb_lp_attend", "title": "출석", "reward": "100 LP", "note": "하루 1회", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
         { "id": "lb_lp_post", "title": "글 작성", "reward": "300 LP", "note": "하루 2회까지", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
@@ -1355,10 +1339,9 @@ ul.list > li:first-child { border-top: 0; }
         tabs: [
           { key: "all", label: "전체" },
           { key: "quiz", label: "퀴즈(RP)" },
-          { key: "once", label: "상시(RP)" },
           { key: "lp", label: "라운지(LP)" }
         ],
-        footNote: "링부는 2026-12-21 포인트 개편으로 링크 방문 적립이 없어졌어요. 오늘의 퀴즈·광고 퀴즈는 리워드 포인트(RP), 상시 미션은 1회 RP, 라운지 활동은 라운지 포인트(LP·라운지 전용)로 받아요. 퀴즈·라운지 체크는 매일 자정(00:00)에 자동으로 초기화되고, 상시 1회 미션 체크는 유지돼요. 완료·실패 표시는 My Dashboard에 연결된 기기끼리 맞춰집니다."
+        footNote: "링부는 2026-12-21 포인트 개편으로 링크 방문 적립이 없어졌어요. 오늘의 퀴즈·광고 퀴즈는 리워드 포인트(RP), 라운지 활동은 라운지 포인트(LP·라운지 전용)로 받아요. 퀴즈·라운지 체크는 매일 자정(00:00)에 자동으로 초기화돼요. 완료·실패 표시는 My Dashboard에 연결된 기기끼리 맞춰집니다."
       },
       panelnow: {
         name: "패널나우", feedKey: null, fallback: null,
@@ -1431,7 +1414,7 @@ ul.list > li:first-child { border-top: 0; }
     let checks = {};
     try { checks = JSON.parse(localStorage.getItem(CHECKS_KEY) || "{}") || {}; } catch (e) { checks = {}; }
     // 링크부의 하루 단위 항목(lb_quiz_*, lb_lp_*)은 한국 시간(KST) 자정을 지난 체크를 없는 것으로 본다.
-    // 상시 1회 미션(lb_once_*)은 한 번만 받는 보상이라 자정에 지우지 않고, 그 밖의 서비스 항목도 날짜와 상관없이 그대로 둔다.
+    // 그 밖의 서비스 항목(네이버페이·패널나우 등)은 날짜와 상관없이 그대로 둔다.
     const todayStartKst = () => Math.floor((Date.now() + 9 * 3600000) / 86400000) * 86400000 - 9 * 3600000;
     const isDailyLink = id => id.startsWith("lb_") && !id.startsWith("lb_once_");
     const isStaleLink = id => isDailyLink(id) && ((checks[id] && checks[id].t) || 0) < todayStartKst();
@@ -1653,7 +1636,6 @@ ul.list > li:first-child { border-top: 0; }
 
     /* 링크부: 2026-12-22 포인트 정책(v1.29) 기준 퀴즈·리워드 참여 리스트.
        - 오늘의 퀴즈·광고 퀴즈(lb_quiz_*)와 라운지 LP(lb_lp_*)는 하루 단위 항목이라 KST 자정에 체크가 초기화된다(isStaleLink).
-       - 상시 1회 미션(lb_once_*)은 한 번만 받는 보상이라 자정 초기화에서 빠진다.
        체크 상태는 네이버페이 탭과 같은 방식(mp_checks + 기기 간 동기화)으로 저장한다. */
     function renderQuizCard(q) {
       const st = statusOf(q.id);
@@ -1720,8 +1702,8 @@ ul.list > li:first-child { border-top: 0; }
       document.getElementById("statDoneLabel").textContent = "오늘의 퀴즈 · 광고 퀴즈";
       document.getElementById("statDone").textContent = `${quizzes.length}건`;
       document.getElementById("statFail").textContent = failCount ? `실패 ${failCount}건 제외` : "";
-      document.getElementById("statPromoLabel").textContent = "상시 미션 · 라운지 LP";
-      document.getElementById("statPromo").textContent = `${missions.length + lounge.length}건`;
+      document.getElementById("statPromoLabel").textContent = "라운지 LP";
+      document.getElementById("statPromo").textContent = `${lounge.length}건`;
       document.getElementById("dateBadge").textContent = feed.updated_date ? feed.updated_date + " 업데이트" : "준비 중";
       document.getElementById("footNote").textContent = svc.footNote;
       document.getElementById("footLead").textContent = "링부 라운지 공개 퀴즈 기준";
@@ -1735,13 +1717,13 @@ ul.list > li:first-child { border-top: 0; }
       const hint = document.getElementById("hint");
       filterbar.hidden = false;
       hint.hidden = false;
-      hint.textContent = "체크 원을 누르면 완료, 한 번 더 누르면 실패로 바뀌어 집계에서 빠져요. 퀴즈·라운지 항목은 매일 자정에 초기화되고, 상시 1회 미션 체크는 유지돼요.";
+      hint.textContent = "체크 원을 누르면 완료, 한 번 더 누르면 실패로 바뀌어 집계에서 빠져요. 퀴즈·라운지 항목은 매일 자정에 초기화돼요.";
 
       if (!allIds.length) {
         root.innerHTML = `
           <section class="soon">
             <h3>${feed.notice || "링부 퀴즈·리워드 목록을 준비하고 있어요."}</h3>
-            <p>오늘 공개된 퀴즈와 상시 미션, 라운지 활동을 이곳에 모아 둘게요.</p>
+            <p>오늘 공개된 퀴즈와 라운지 활동을 이곳에 모아 둘게요.</p>
             <a class="btn-primary" href="${svc.source}" target="_blank" rel="noopener">링부 라운지 열기</a>
           </section>`;
         return;
@@ -1756,7 +1738,7 @@ ul.list > li:first-child { border-top: 0; }
         parts.push(block("오늘의 퀴즈 · 광고 퀴즈 (리워드 RP)", v.length, v.map(renderQuizCard).join(""), empty));
         parts.push(`<p class="noteline">맞힌 당일~다음 날 자정(KST)까지 <b>받을 보상</b>에서 직접 받아야 지급돼요 · 받기는 매일 01:00~24:00(KST), 00~01시는 하루 정산 시간 · 기한 안에 받지 않은 보상은 소멸해요.</p>`);
       }
-      if (currentTab === "all" || currentTab === "once") {
+      if (missions.length && (currentTab === "all" || currentTab === "once")) {
         const v = visible(missions);
         const empty = hideDone ? "상시 미션을 모두 처리했어요!" : "표시할 미션이 없어요.";
         parts.push(block("상시 리워드 미션 (1회 RP)", v.length, v.map(m => renderLbRewardItem(m, "1회")).join(""), empty));
@@ -1773,7 +1755,7 @@ ul.list > li:first-child { border-top: 0; }
       }
 
       root.innerHTML = `
-        <div class="limit"><p><b>오늘의 퀴즈 ${quizzes.length}건 · 상시 미션 ${missions.length}건 · 라운지 LP ${lounge.length}건</b> · 링크 방문 적립은 없어졌어요</p><span>${feed.updated_date || ""} 기준</span></div>
+        <div class="limit"><p><b>오늘의 퀴즈 ${quizzes.length}건 · 라운지 LP ${lounge.length}건</b> · 링크 방문 적립은 없어졌어요</p><span>${feed.updated_date || ""} 기준</span></div>
         <div class="board">${parts.join("")}</div>`;
       bindItems(root);
     }
