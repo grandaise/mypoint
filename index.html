@@ -358,7 +358,7 @@ ul.list > li:first-child { border-top: 0; }
 
 <script>
     const DEFAULT_FEED = {
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-23",
       "clicks": [
         {
           "id": "c_261217_npay3",
@@ -381,7 +381,7 @@ ul.list > li:first-child { border-top: 0; }
           "title": "쇼핑라이브 미리보기",
           "reward": 1,
           "category": "new",
-          "note": "오늘 신규 · 방송 미리 보기 1원 적립 24건",
+          "note": "오늘 신규 · 방송 미리 보기 1원 적립 9건",
           "url": "https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074"
         },
         {
@@ -417,36 +417,28 @@ ul.list > li:first-child { border-top: 0; }
           "url": "https://new-m.pay.naver.com/historybenefit/home"
         },
         {
-          "id": "c_261222_calendar5",
-          "title": "네이버 캘린더 5원",
-          "reward": 5,
-          "category": "new",
-          "note": "오늘 신규",
-          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120107_2612_1222"
-        },
-        {
-          "id": "c_261222_benefit",
+          "id": "c_261223_benefit",
           "title": "Npay 혜택 1원",
           "reward": 1,
           "category": "new",
           "note": "오늘 신규",
-          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261222"
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261223"
         },
         {
-          "id": "c_261222_loan_house",
-          "title": "Npay 주택담보대출 1원",
+          "id": "c_261223_advice",
+          "title": "Npay 보험 상담 1원",
           "reward": 1,
           "category": "new",
           "note": "오늘 신규",
-          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_loan_house_261222"
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_advice_261223"
         },
         {
-          "id": "c_261222_global_jp",
-          "title": "Npay 해외QR결제 일본 1원",
+          "id": "c_261223_moneycardY",
+          "title": "Npay 머니카드 Y 1원",
           "reward": 1,
           "category": "new",
           "note": "오늘 신규",
-          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_global_japan_261222"
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_moneycardY_261223"
         },
         {
           "id": "c_261221_zeta15",
@@ -779,33 +771,6 @@ ul.list > li:first-child { border-top: 0; }
       ],
       "promos": [
         {
-          "id": "p_innisfree",
-          "title": "이니스프리",
-          "rewardText": "3천 원 적립",
-          "deadline": "~12/22",
-          "hot": false,
-          "desc": "5만 원 이상 Npay 결제 시 (1인 1회, 1/6 지급)",
-          "url": "https://pay.naver.com/member/notice/200022317?headerType=back"
-        },
-        {
-          "id": "p_compuzone",
-          "title": "컴퓨존 장바구니 결제",
-          "rewardText": "4만 원 적립",
-          "deadline": "~12/22",
-          "hot": false,
-          "desc": "200만 원 이상 Npay 결제 시 (결제일+15일 지급)",
-          "url": "https://pay.naver.com/member/notice/200022375?headerType=back"
-        },
-        {
-          "id": "p_shilla",
-          "title": "신라면세점",
-          "rewardText": "최대 5만 원",
-          "deadline": "~12/22",
-          "hot": false,
-          "desc": "25/50만 원 이상 2/4만 원 즉시할인, 15/35/65/75만 원 이상 1/2/4/5만 원 포인트 (1인 1회)",
-          "url": "https://pay.naver.com/member/notice/200022330?headerType=back"
-        },
-        {
           "id": "p_ohou",
           "title": "오늘의집",
           "rewardText": "1,500원 적립",
@@ -813,6 +778,15 @@ ul.list > li:first-child { border-top: 0; }
           "hot": false,
           "desc": "10만 원 이상 Npay 결제 시 (1인 1회, 1/28 지급)",
           "url": "https://pay.naver.com/member/notice/200022329?headerType=back"
+        },
+        {
+          "id": "p_shilla2",
+          "title": "신라면세점",
+          "rewardText": "최대 5만 원",
+          "deadline": "~12/28",
+          "hot": false,
+          "desc": "25/50만 원 이상 2/4만 원 즉시할인 · 삼성카드 15/35/65/73만 원 이상 1/2/4/5만 원 청구할인 (계정당 1회, 예산 소진 시 조기 종료)",
+          "url": "https://pay.naver.com/member/notice/200022323?headerType=back"
         },
         {
           "id": "p_lotte",
@@ -900,17 +874,17 @@ ul.list > li:first-child { border-top: 0; }
 
     // 링부(linksboo.com) — 2026-12-22 포인트·리워드 운영정책 v1.29 기준.
     // 2026-12-21 개편으로 링크 방문 적립(+30 P / +20 P)은 폐지되어, 링크부 탭은 '퀴즈·리워드 참여 리스트'로 구성한다.
-    // 오늘의 퀴즈는 https://linksboo.com/lounge/ 에서 로그인 없이 보이는 그대로(2026-12-22 기준 1건)이며,
+    // 오늘의 퀴즈는 https://linksboo.com/lounge/ 에서 로그인 없이 보이는 그대로(2026-12-23 기준 1건)이며,
     // 새 퀴즈가 공개되면 quizzes에 추가한다. id 규칙: 퀴즈 lb_quiz_* · 라운지 LP lb_lp_* (둘 다 매일 자정 초기화).
     // 상시 1회 미션(missions)은 2026-12-22에 빼서 빈 배열 — missions가 비어 있으면 상시 섹션은 그려지지 않는다.
     const LINKSBOO_FEED = {
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-23",
       "source": "https://linksboo.com/lounge/",
       "policy_version": "v1.29",
       "notice": "링부는 2026-12-21 포인트 개편으로 링크 방문 적립이 없어졌어요. 오늘의 퀴즈로 리워드 포인트(RP)를, 라운지 활동으로 라운지 포인트(LP)를 받아요.",
       "quizzes": [
         {
-          "id": "lb_quiz_20261222_blogtrans",
+          "id": "lb_quiz_20261223_blogtrans",
           "kind": "광고",
           "question": "링부에서 블로그 글을 여러 언어로 번역하여 등록하는 기능의 이름은 무엇인가요?",
           "hint": "블로그와 관련된 기능을 설명하는 부분을 찾아보세요.",
@@ -921,11 +895,46 @@ ul.list > li:first-child { border-top: 0; }
       ],
       "missions": [],
       "lounge": [
-        { "id": "lb_lp_attend", "title": "출석", "reward": "100 LP", "note": "하루 1회", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
-        { "id": "lb_lp_post", "title": "글 작성", "reward": "300 LP", "note": "하루 2회까지", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
-        { "id": "lb_lp_comment", "title": "댓글 작성", "reward": "100 LP", "note": "하루 5회까지", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
-        { "id": "lb_lp_like", "title": "내 글·댓글이 받은 좋아요", "reward": "20 LP", "note": "1개당 · 하루 10회까지", "url": "https://linksboo.com/lounge/", "cta": "라운지" },
-        { "id": "lb_lp_aquarium", "title": "이웃 수조 먹이 돌봄", "reward": "300 LP", "note": "이웃 수조 10곳을 모두 돌보면 · 하루 1회", "url": "https://linksboo.com/lounge/", "cta": "라운지" }
+        {
+          "id": "lb_lp_attend",
+          "title": "출석",
+          "reward": "100 LP",
+          "note": "하루 1회",
+          "url": "https://linksboo.com/lounge/",
+          "cta": "라운지"
+        },
+        {
+          "id": "lb_lp_post",
+          "title": "글 작성",
+          "reward": "300 LP",
+          "note": "하루 2회까지",
+          "url": "https://linksboo.com/lounge/",
+          "cta": "라운지"
+        },
+        {
+          "id": "lb_lp_comment",
+          "title": "댓글 작성",
+          "reward": "100 LP",
+          "note": "하루 5회까지",
+          "url": "https://linksboo.com/lounge/",
+          "cta": "라운지"
+        },
+        {
+          "id": "lb_lp_like",
+          "title": "내 글·댓글이 받은 좋아요",
+          "reward": "20 LP",
+          "note": "1개당 · 하루 10회까지",
+          "url": "https://linksboo.com/lounge/",
+          "cta": "라운지"
+        },
+        {
+          "id": "lb_lp_aquarium",
+          "title": "이웃 수조 먹이 돌봄",
+          "reward": "300 LP",
+          "note": "이웃 수조 10곳을 모두 돌보면 · 하루 1회",
+          "url": "https://linksboo.com/lounge/",
+          "cta": "라운지"
+        }
       ],
       "loungeNote": "※ LP는 라운지 전용(운세·꾸미기·아쿠아리움)이며 현금·쿠폰 교환 불가"
     };
@@ -933,18 +942,27 @@ ul.list > li:first-child { border-top: 0; }
     // 패널나우: 퀵폴·설문 목록. 매일 갱신은 tools/build-panelnow.py 가 PANELNOW_FEED 를 다시 채운다.
     // === PANELNOW_FEED:BEGIN — tools/build-panelnow.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELNOW_FEED = {
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-23",
       "source": "https://www.panelnow.co.kr/quickpoll",
       "note": "비로그인 상태에서는 대표·공통 설문만 보여요. 로그인하면 내게 온 맞춤 설문이 더 열립니다.",
       "quickpolls": [
         {
+          "id": "qp_20261223",
+          "title": "🎁 선물을 살 때 주로 누구의 취향에 맞추시나요? 🤔",
+          "point": 6,
+          "sta": "2026.12.23",
+          "end": "2026.12.29",
+          "votes": 4409,
+          "isNew": true
+        },
+        {
           "id": "qp_20261222",
           "title": "📝 배달앱 '리뷰 이벤트' 얼마나 참여하나요? 🍗",
-          "point": 6,
+          "point": 3,
           "sta": "2026.12.22",
           "end": "2026.12.28",
-          "votes": 4490,
-          "isNew": true
+          "votes": 14691,
+          "isNew": false
         },
         {
           "id": "qp_20261221",
@@ -952,7 +970,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.21",
           "end": "2026.12.27",
-          "votes": 14764,
+          "votes": 15879,
           "isNew": false
         },
         {
@@ -961,7 +979,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.20",
           "end": "2026.12.26",
-          "votes": 15762,
+          "votes": 16438,
           "isNew": false
         },
         {
@@ -970,7 +988,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.19",
           "end": "2026.12.25",
-          "votes": 16275,
+          "votes": 16743,
           "isNew": false
         },
         {
@@ -979,7 +997,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.18",
           "end": "2026.12.24",
-          "votes": 16983,
+          "votes": 17321,
           "isNew": false
         },
         {
@@ -988,16 +1006,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.17",
           "end": "2026.12.23",
-          "votes": 17683,
-          "isNew": false
-        },
-        {
-          "id": "qp_20261216",
-          "title": "🤍 친구나 연인의 사소한 배려 중 가장 고마운 것은? 🎁",
-          "point": 3,
-          "sta": "2026.12.16",
-          "end": "2026.12.22",
-          "votes": 18093,
+          "votes": 17943,
           "isNew": false
         }
       ],
@@ -1091,14 +1100,14 @@ ul.list > li:first-child { border-top: 0; }
 
     // === PANELPOWER_FEED:BEGIN — tools/build-panelpower.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELPOWER_FEED = {
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-23",
       "source": "https://panel.co.kr/",
       "offline": [
         {
-          "id": "7757",
-          "title": "게임테스트",
-          "pay": 800000,
-          "range": true,
+          "id": "7760",
+          "title": "변호사 대상 온라인 인터뷰",
+          "pay": 250000,
+          "range": false,
           "isNew": true
         },
         {
@@ -1107,6 +1116,13 @@ ul.list > li:first-child { border-top: 0; }
           "pay": 100000,
           "range": true,
           "isNew": false
+        },
+        {
+          "id": "7762",
+          "title": "럭셔리/뷰티/패션 브랜드 행사 에이전시 디렉터 업무 담당자 인터뷰",
+          "pay": 100000,
+          "range": true,
+          "isNew": true
         },
         {
           "id": "7753",
@@ -1127,13 +1143,6 @@ ul.list > li:first-child { border-top: 0; }
           "title": "영업사원 대상 온라인 인터뷰",
           "pay": 100000,
           "range": false,
-          "isNew": false
-        },
-        {
-          "id": "7743",
-          "title": "웨딩/프라이빗 연회 관련 업종 종사자 인터뷰",
-          "pay": 100000,
-          "range": true,
           "isNew": false
         },
         {
@@ -1158,18 +1167,11 @@ ul.list > li:first-child { border-top: 0; }
           "isNew": false
         },
         {
-          "id": "7747",
-          "title": "금융투자 관련 좌담회",
-          "pay": 80000,
-          "range": false,
-          "isNew": false
-        },
-        {
-          "id": "7739",
-          "title": "전자책독서앱 관련 인터뷰",
+          "id": "7765",
+          "title": "가전 구독/렌탈하여 케어 서비스 이용경험자 좌담회",
           "pay": 70000,
-          "range": false,
-          "isNew": false
+          "range": true,
+          "isNew": true
         },
         {
           "id": "7731",
@@ -1221,6 +1223,13 @@ ul.list > li:first-child { border-top: 0; }
           "isNew": false
         },
         {
+          "id": "7761",
+          "title": "최근 6개월 이내 가전제품/전자제품(IT기기) AS 경험자 좌담회",
+          "pay": 50000,
+          "range": true,
+          "isNew": true
+        },
+        {
           "id": "7752",
           "title": "[20~39세 여성] 프랜차이즈 카페 맛테스트",
           "pay": 30000,
@@ -1232,7 +1241,7 @@ ul.list > li:first-child { border-top: 0; }
           "title": "디저트/커피 매장이용 관련 맛테스트",
           "pay": 30000,
           "range": false,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "6977",
