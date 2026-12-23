@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "first_collect": false,
  "quickpolls": [
   "qp_20261223",
@@ -7,8 +7,7 @@
   "qp_20261221",
   "qp_20261220",
   "qp_20261219",
-  "qp_20261218",
-  "qp_20261217"
+  "qp_20261218"
  ],
  "surveys": [
   "s_p022",
@@ -22,11 +21,11 @@
   {
    "id": "qp_20261223",
    "title": "🎁 선물을 살 때 주로 누구의 취향에 맞추시나요? 🤔",
-   "point": 6,
+   "point": 3,
    "sta": "2026.12.23",
    "end": "2026.12.29",
-   "votes": 4409,
-   "isNew": true
+   "votes": 14684,
+   "isNew": false
   },
   {
    "id": "qp_20261222",
@@ -34,7 +33,7 @@
    "point": 3,
    "sta": "2026.12.22",
    "end": "2026.12.28",
-   "votes": 14691,
+   "votes": 15880,
    "isNew": false
   },
   {
@@ -43,7 +42,7 @@
    "point": 3,
    "sta": "2026.12.21",
    "end": "2026.12.27",
-   "votes": 15879,
+   "votes": 16529,
    "isNew": false
   },
   {
@@ -52,7 +51,7 @@
    "point": 3,
    "sta": "2026.12.20",
    "end": "2026.12.26",
-   "votes": 16438,
+   "votes": 16898,
    "isNew": false
   },
   {
@@ -61,7 +60,7 @@
    "point": 3,
    "sta": "2026.12.19",
    "end": "2026.12.25",
-   "votes": 16743,
+   "votes": 17112,
    "isNew": false
   },
   {
@@ -70,16 +69,7 @@
    "point": 3,
    "sta": "2026.12.18",
    "end": "2026.12.24",
-   "votes": 17321,
-   "isNew": false
-  },
-  {
-   "id": "qp_20261217",
-   "title": "♻️ 분리수거할 때 헷갈리는 쓰레기는? 🗑️",
-   "point": 3,
-   "sta": "2026.12.17",
-   "end": "2026.12.23",
-   "votes": 17943,
+   "votes": 17613,
    "isNew": false
   }
  ],
@@ -148,15 +138,13 @@
   }
  ],
  "new": {
-  "quickpolls": [
-   "qp_20261223"
-  ],
+  "quickpolls": [],
   "surveys": []
  },
  "counts": {
-  "quickpolls": 7,
+  "quickpolls": 6,
   "surveys": 6,
-  "new": 1
+  "new": 0
  },
  "api": {
   "quickpoll_error": null,
