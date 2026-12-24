@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "first_collect": false,
  "quickpolls": [
+  "qp_20261225",
   "qp_20261223",
   "qp_20261222",
   "qp_20261221",
   "qp_20261220",
-  "qp_20261219",
-  "qp_20261218"
+  "qp_20261219"
  ],
  "surveys": [
   "s_p022",
@@ -19,12 +19,21 @@
  ],
  "quickpoll_items": [
   {
+   "id": "qp_20261225",
+   "title": "🤝 서로 힘을 합치는 협동 능력이 가장 놀라운 동물은? 🐾",
+   "point": 6,
+   "sta": "2026.12.25",
+   "end": "2026.12.31",
+   "votes": 3719,
+   "isNew": true
+  },
+  {
    "id": "qp_20261223",
    "title": "🎁 선물을 살 때 주로 누구의 취향에 맞추시나요? 🤔",
    "point": 3,
    "sta": "2026.12.23",
    "end": "2026.12.29",
-   "votes": 14684,
+   "votes": 15740,
    "isNew": false
   },
   {
@@ -33,7 +42,7 @@
    "point": 3,
    "sta": "2026.12.22",
    "end": "2026.12.28",
-   "votes": 15880,
+   "votes": 16385,
    "isNew": false
   },
   {
@@ -42,7 +51,7 @@
    "point": 3,
    "sta": "2026.12.21",
    "end": "2026.12.27",
-   "votes": 16529,
+   "votes": 16869,
    "isNew": false
   },
   {
@@ -51,7 +60,7 @@
    "point": 3,
    "sta": "2026.12.20",
    "end": "2026.12.26",
-   "votes": 16898,
+   "votes": 17151,
    "isNew": false
   },
   {
@@ -60,16 +69,7 @@
    "point": 3,
    "sta": "2026.12.19",
    "end": "2026.12.25",
-   "votes": 17112,
-   "isNew": false
-  },
-  {
-   "id": "qp_20261218",
-   "title": "😳 일상에서 가장 얼굴이 화끈거리는 민망한 순간은? 🔥",
-   "point": 3,
-   "sta": "2026.12.18",
-   "end": "2026.12.24",
-   "votes": 17613,
+   "votes": 17321,
    "isNew": false
   }
  ],
@@ -138,13 +138,15 @@
   }
  ],
  "new": {
-  "quickpolls": [],
+  "quickpolls": [
+   "qp_20261225"
+  ],
   "surveys": []
  },
  "counts": {
   "quickpolls": 6,
   "surveys": 6,
-  "new": 0
+  "new": 1
  },
  "api": {
   "quickpoll_error": null,
