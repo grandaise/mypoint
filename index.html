@@ -358,7 +358,7 @@ ul.list > li:first-child { border-top: 0; }
 
 <script>
     const DEFAULT_FEED = {
-      "updated_date": "2026-12-29",
+      "updated_date": "2026-12-30",
       "clicks": [
         {
           "id": "c_261217_npay3",
@@ -381,7 +381,7 @@ ul.list > li:first-child { border-top: 0; }
           "title": "쇼핑라이브 미리보기",
           "reward": 1,
           "category": "new",
-          "note": "오늘 신규 · 방송 미리 보기 1원 적립 9건",
+          "note": "오늘 신규 · 방송 미리 보기 1원 적립 11건",
           "url": "https://external-token.pay.naver.com/entry/pincrux?gd=ab8e18ef4ebebeddc0b3152ce9c9006e14fc05242e3fc9ce32246ea6a9543074"
         },
         {
@@ -417,12 +417,36 @@ ul.list > li:first-child { border-top: 0; }
           "url": "https://new-m.pay.naver.com/historybenefit/home"
         },
         {
-          "id": "c_261229_benefit",
+          "id": "c_261230_benefit",
           "title": "Npay 혜택 1원",
           "reward": 1,
           "category": "new",
           "note": "오늘 신규",
-          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261229"
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_benefit_261230"
+        },
+        {
+          "id": "c_261230_advice",
+          "title": "Npay 보험 상담 1원",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_advice_261230"
+        },
+        {
+          "id": "c_261230_lucky",
+          "title": "Npay 결제혜택 – 연말 럭키드로우 1원",
+          "reward": 1,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=pointdraw_seasonal_261230"
+        },
+        {
+          "id": "c_261230_lghmall15",
+          "title": "LG생활건강 건강기능식품몰 15원",
+          "reward": 15,
+          "category": "new",
+          "note": "오늘 신규",
+          "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123001_2612_1035"
         },
         {
           "id": "c_261228_hanwha15",
@@ -665,15 +689,6 @@ ul.list > li:first-child { border-top: 0; }
           "url": "https://pay.naver.com/member/notice/200022315?headerType=back"
         },
         {
-          "id": "p_ridi",
-          "title": "리디 온라인몰",
-          "rewardText": "1천 원 즉시할인",
-          "deadline": "~12/31",
-          "hot": false,
-          "desc": "10만 원 이상 Npay 결제 시 (1인 1회) · 공지 원문 기간 표기는 '12/18~12/3'",
-          "url": "https://pay.naver.com/member/notice/200022337?headerType=back"
-        },
-        {
           "id": "p_dbins2",
           "title": "DB손해보험 다이렉트 (2차)",
           "rewardText": "최대 3만 원",
@@ -723,17 +738,17 @@ ul.list > li:first-child { border-top: 0; }
 
     // 링부(linksboo.com) — 2026-12-22 포인트·리워드 운영정책 v1.29 기준.
     // 2026-12-21 개편으로 링크 방문 적립(+30 P / +20 P)은 폐지되어, 링크부 탭은 '퀴즈·리워드 참여 리스트'로 구성한다.
-    // 오늘의 퀴즈는 https://linksboo.com/lounge/ 에서 로그인 없이 보이는 그대로(2026-12-29 기준 1건)이며,
+    // 오늘의 퀴즈는 https://linksboo.com/lounge/ 에서 로그인 없이 보이는 그대로(2026-12-30 기준 1건)이며,
     // 새 퀴즈가 공개되면 quizzes에 추가한다. id 규칙: 퀴즈 lb_quiz_* · 라운지 LP lb_lp_* (둘 다 매일 자정 초기화).
     // 상시 1회 미션(missions)은 2026-12-22에 빼서 빈 배열 — missions가 비어 있으면 상시 섹션은 그려지지 않는다.
     const LINKSBOO_FEED = {
-      "updated_date": "2026-12-29",
+      "updated_date": "2026-12-30",
       "source": "https://linksboo.com/lounge/",
       "policy_version": "v1.29",
       "notice": "링부는 2026-12-21 포인트 개편으로 링크 방문 적립이 없어졌어요. 오늘의 퀴즈로 리워드 포인트(RP)를, 라운지 활동으로 라운지 포인트(LP)를 받아요.",
       "quizzes": [
         {
-          "id": "lb_quiz_20261229_blogtrans",
+          "id": "lb_quiz_20261230_blogtrans",
           "kind": "광고",
           "question": "링부에서 블로그 글을 여러 언어로 번역하여 등록하는 기능의 이름은 무엇인가요?",
           "hint": "블로그와 관련된 기능을 설명하는 부분을 찾아보세요.",
@@ -791,18 +806,27 @@ ul.list > li:first-child { border-top: 0; }
     // 패널나우: 퀵폴·설문 목록. 매일 갱신은 tools/build-panelnow.py 가 PANELNOW_FEED 를 다시 채운다.
     // === PANELNOW_FEED:BEGIN — tools/build-panelnow.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELNOW_FEED = {
-      "updated_date": "2026-12-29",
+      "updated_date": "2026-12-30",
       "source": "https://www.panelnow.co.kr/quickpoll",
       "note": "비로그인 상태에서는 대표·공통 설문만 보여요. 로그인하면 내게 온 맞춤 설문이 더 열립니다.",
       "quickpolls": [
         {
+          "id": "qp_20261230",
+          "title": "🧳 여행을 마치고 집에 돌아갈 때 가장 기대되는 것은? 🏡",
+          "point": 6,
+          "sta": "2026.12.30",
+          "end": "2027.01.05",
+          "votes": 4312,
+          "isNew": true
+        },
+        {
           "id": "qp_20261229",
           "title": "🥕 중고 거래하면서 한 번쯤 겪어 본 일이 있으신가요? 📦",
-          "point": 6,
+          "point": 3,
           "sta": "2026.12.29",
           "end": "2027.01.04",
-          "votes": 4315,
-          "isNew": true
+          "votes": 14470,
+          "isNew": false
         },
         {
           "id": "qp_20261228",
@@ -810,7 +834,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.28",
           "end": "2027.01.03",
-          "votes": 14588,
+          "votes": 15697,
           "isNew": false
         },
         {
@@ -819,7 +843,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.27",
           "end": "2027.01.02",
-          "votes": 15498,
+          "votes": 16128,
           "isNew": false
         },
         {
@@ -828,7 +852,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.26",
           "end": "2027.01.01",
-          "votes": 16118,
+          "votes": 16564,
           "isNew": false
         },
         {
@@ -837,16 +861,7 @@ ul.list > li:first-child { border-top: 0; }
           "point": 3,
           "sta": "2026.12.25",
           "end": "2026.12.31",
-          "votes": 16390,
-          "isNew": false
-        },
-        {
-          "id": "qp_20261223",
-          "title": "🎁 선물을 살 때 주로 누구의 취향에 맞추시나요? 🤔",
-          "point": 3,
-          "sta": "2026.12.23",
-          "end": "2026.12.29",
-          "votes": 17295,
+          "votes": 16754,
           "isNew": false
         }
       ],
@@ -940,7 +955,7 @@ ul.list > li:first-child { border-top: 0; }
 
     // === PANELPOWER_FEED:BEGIN — tools/build-panelpower.py 가 갱신한다. 손으로 고치지 말 것 ===
     const PANELPOWER_FEED = {
-      "updated_date": "2026-12-29",
+      "updated_date": "2026-12-30",
       "source": "https://panel.co.kr/",
       "offline": [
         {
@@ -949,6 +964,13 @@ ul.list > li:first-child { border-top: 0; }
           "pay": 800000,
           "range": true,
           "isNew": false
+        },
+        {
+          "id": "7777",
+          "title": "판촉물 기념품 업체 종사자 인터뷰",
+          "pay": 200000,
+          "range": false,
+          "isNew": true
         },
         {
           "id": "7744",
@@ -969,20 +991,6 @@ ul.list > li:first-child { border-top: 0; }
           "title": "문화예술기관/재단 근무자 인터뷰(큐레이터)",
           "pay": 100000,
           "range": true,
-          "isNew": false
-        },
-        {
-          "id": "7753",
-          "title": "미래에셋생명 설계사 대상 온라인 인터뷰",
-          "pay": 100000,
-          "range": false,
-          "isNew": false
-        },
-        {
-          "id": "7745",
-          "title": "생명보험 설계사 온라인 인터뷰",
-          "pay": 100000,
-          "range": false,
           "isNew": false
         },
         {
@@ -1025,7 +1033,7 @@ ul.list > li:first-child { border-top: 0; }
           "title": "게임테스트 및 좌담회",
           "pay": 80000,
           "range": true,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "7765",
@@ -1046,6 +1054,13 @@ ul.list > li:first-child { border-top: 0; }
           "title": "40-59세 여성 대상 화장품 좌담회",
           "pay": 50000,
           "range": false,
+          "isNew": false
+        },
+        {
+          "id": "7776",
+          "title": "AI 드라마 플랫폼 관련 좌담회",
+          "pay": 50000,
+          "range": false,
           "isNew": true
         },
         {
@@ -1053,14 +1068,14 @@ ul.list > li:first-child { border-top: 0; }
           "title": "단백질 제품 관련 좌담회",
           "pay": 50000,
           "range": true,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "7772",
           "title": "인터넷/IPTV 관련 좌담회",
           "pay": 50000,
           "range": true,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "7761",
@@ -1074,14 +1089,14 @@ ul.list > li:first-child { border-top: 0; }
           "title": "냉온정수기 조사",
           "pay": 35000,
           "range": false,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "7775",
           "title": "돼지고기 맛테스트",
           "pay": 35000,
           "range": false,
-          "isNew": true
+          "isNew": false
         },
         {
           "id": "7752",
@@ -1100,13 +1115,6 @@ ul.list > li:first-child { border-top: 0; }
         {
           "id": "7768",
           "title": "라면 맛테스트",
-          "pay": 25000,
-          "range": false,
-          "isNew": false
-        },
-        {
-          "id": "7756",
-          "title": "발효유 관련 맛테스트",
           "pay": 25000,
           "range": false,
           "isNew": false
