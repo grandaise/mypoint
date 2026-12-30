@@ -1,7 +1,8 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "first_collect": false,
  "quickpolls": [
+  "qp_20261231",
   "qp_20261230",
   "qp_20261229",
   "qp_20261228",
@@ -19,13 +20,22 @@
  ],
  "quickpoll_items": [
   {
+   "id": "qp_20261231",
+   "title": "♨️ 찜질방에 가면 꼭 하게 되는 것은? 🥚",
+   "point": 6,
+   "sta": "2026.12.31",
+   "end": "2027.01.06",
+   "votes": 4269,
+   "isNew": true
+  },
+  {
    "id": "qp_20261230",
    "title": "🧳 여행을 마치고 집에 돌아갈 때 가장 기대되는 것은? 🏡",
-   "point": 6,
+   "point": 3,
    "sta": "2026.12.30",
    "end": "2027.01.05",
-   "votes": 4312,
-   "isNew": true
+   "votes": 14451,
+   "isNew": false
   },
   {
    "id": "qp_20261229",
@@ -33,7 +43,7 @@
    "point": 3,
    "sta": "2026.12.29",
    "end": "2027.01.04",
-   "votes": 14470,
+   "votes": 15623,
    "isNew": false
   },
   {
@@ -42,7 +52,7 @@
    "point": 3,
    "sta": "2026.12.28",
    "end": "2027.01.03",
-   "votes": 15697,
+   "votes": 16310,
    "isNew": false
   },
   {
@@ -51,7 +61,7 @@
    "point": 3,
    "sta": "2026.12.27",
    "end": "2027.01.02",
-   "votes": 16128,
+   "votes": 16557,
    "isNew": false
   },
   {
@@ -60,7 +70,7 @@
    "point": 3,
    "sta": "2026.12.26",
    "end": "2027.01.01",
-   "votes": 16564,
+   "votes": 16904,
    "isNew": false
   },
   {
@@ -69,7 +79,7 @@
    "point": 3,
    "sta": "2026.12.25",
    "end": "2026.12.31",
-   "votes": 16754,
+   "votes": 17038,
    "isNew": false
   }
  ],
@@ -139,12 +149,12 @@
  ],
  "new": {
   "quickpolls": [
-   "qp_20261230"
+   "qp_20261231"
   ],
   "surveys": []
  },
  "counts": {
-  "quickpolls": 6,
+  "quickpolls": 7,
   "surveys": 6,
   "new": 1
  },

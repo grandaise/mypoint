@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "first_collect": false,
  "offline": [
   "7757",
@@ -24,6 +24,7 @@
   "7775",
   "7752",
   "6977",
+  "7778",
   "7768"
  ],
  "online": [
@@ -36,18 +37,17 @@
  "dropped": [],
  "new": {
   "offline": [
-   "7777",
-   "7776"
+   "7778"
   ],
   "online": []
  },
  "counts": {
-  "offline": 23,
+  "offline": 24,
   "online": 5,
-  "new": 2
+  "new": 1
  },
  "raw_total": {
-  "offline": 23,
+  "offline": 24,
   "online": 5
  },
  "api": {
