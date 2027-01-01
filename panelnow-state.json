@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "first_collect": false,
  "quickpolls": [
   "qp_20270101",
@@ -7,8 +7,7 @@
   "qp_20261230",
   "qp_20261229",
   "qp_20261228",
-  "qp_20261227",
-  "qp_20261226"
+  "qp_20261227"
  ],
  "surveys": [
   "s_p022",
@@ -22,11 +21,11 @@
   {
    "id": "qp_20270101",
    "title": "🛍️ 가격도 품질도 똑같은 두 제품 중 하나를 고르는 기준은? 🤔",
-   "point": 6,
+   "point": 3,
    "sta": "2027.01.01",
    "end": "2027.01.07",
-   "votes": 3836,
-   "isNew": true
+   "votes": 14093,
+   "isNew": false
   },
   {
    "id": "qp_20261231",
@@ -34,7 +33,7 @@
    "point": 3,
    "sta": "2026.12.31",
    "end": "2027.01.06",
-   "votes": 14120,
+   "votes": 15445,
    "isNew": false
   },
   {
@@ -43,7 +42,7 @@
    "point": 3,
    "sta": "2026.12.30",
    "end": "2027.01.05",
-   "votes": 15497,
+   "votes": 16226,
    "isNew": false
   },
   {
@@ -52,7 +51,7 @@
    "point": 3,
    "sta": "2026.12.29",
    "end": "2027.01.04",
-   "votes": 16159,
+   "votes": 16680,
    "isNew": false
   },
   {
@@ -61,7 +60,7 @@
    "point": 3,
    "sta": "2026.12.28",
    "end": "2027.01.03",
-   "votes": 16689,
+   "votes": 17110,
    "isNew": false
   },
   {
@@ -70,16 +69,7 @@
    "point": 3,
    "sta": "2026.12.27",
    "end": "2027.01.02",
-   "votes": 16859,
-   "isNew": false
-  },
-  {
-   "id": "qp_20261226",
-   "title": "🏠 올겨울 우리 집에서 쓰고 있는 방한템은? 🧦",
-   "point": 3,
-   "sta": "2026.12.26",
-   "end": "2027.01.01",
-   "votes": 17144,
+   "votes": 17200,
    "isNew": false
   }
  ],
@@ -148,15 +138,13 @@
   }
  ],
  "new": {
-  "quickpolls": [
-   "qp_20270101"
-  ],
+  "quickpolls": [],
   "surveys": []
  },
  "counts": {
-  "quickpolls": 7,
+  "quickpolls": 6,
   "surveys": 6,
-  "new": 1
+  "new": 0
  },
  "api": {
   "quickpoll_error": null,
